@@ -28,6 +28,8 @@
 
         .product-name-clickable { cursor: pointer; transition: color 0.2s ease; }
         .product-name-clickable:hover { color: #d63384; text-decoration: underline; }
+        .baidu-icon { background: #2932e1; color: white; padding: 2px 4px; border-radius: 3px; font-size: 0.7em; font-weight: bold; margin-left: 3px; transition: all 0.2s ease; }
+        .product-name-clickable:hover .baidu-icon { background: #1a1f99; transform: scale(1.05); }
         
         /* ランキング説明セクション */
         .ranking-methodology { background: #fef7f7; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(248, 215, 218, 0.2); overflow: hidden; border: 1px solid #f8d7da; }
@@ -271,7 +273,7 @@
                             <div>
                                 <div class="product-title">
                                     <span class="product-name-clickable" onclick="searchOnBaidu('${product.brand.chinese}', '${product.name.chinese}', event)" title="点击在百度搜索该产品">
-                                        ${product.name.chinese} 🔍
+                                        ${product.name.chinese} <span class="baidu-icon">百</span>
                                     </span>
                                     <br/>
                                     <span style="font-size: 0.7em; font-weight: 400; color: #555;">
