@@ -1,0 +1,1 @@
+{"version":3,"file":"IngredientFetcher.d.ts","sourceRoot":"","sources":["../../src/scripts/IngredientFetcher.ts"],"names":[],"mappings":"AAGA,OAAO,EAAE,UAAU,EAAE,MAAM,oBAAoB,CAAC;AAEhD,qBAAa,iBAAiB;IACtB,gBAAgB,CAAC,WAAW,EAAE,MAAM,EAAE,KAAK,EAAE,MAAM,GAAG,OAAO,CAAC,UAAU,EAAE,CAAC;IAMjF,OAAO,CAAC,kBAAkB;CAa3B"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"RankingFetcher.d.ts","sourceRoot":"","sources":["../../src/scripts/RankingFetcher.ts"],"names":[],"mappings":"AAIA,OAAO,EAAE,eAAe,EAAoB,MAAM,oBAAoB,CAAC;AAEvE,qBAAa,cAAc;IACnB,YAAY,IAAI,OAAO,CAAC,eAAe,EAAE,CAAC;IAyChD,OAAO,CAAC,uBAAuB;IAsC/B,OAAO,CAAC,WAAW;CAQpB"}

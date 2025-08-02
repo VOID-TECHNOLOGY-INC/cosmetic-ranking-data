@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本化妆品人气排行榜</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 15px; background: #fdf2f8; color: #343a40; }
+        h1 { color: #d63384; text-align: center; margin-bottom: 30px; }
+        .product-card { background: #fef7f7; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(248, 215, 218, 0.3); overflow: hidden; transition: all 0.3s ease; border: 1px solid #f8d7da; }
+        .product-header { padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid #ffb6c1; }
+        .product-info { display: flex; align-items: center; }
+        .product-rank { font-size: 1.8em; font-weight: bold; color: #d63384; margin-right: 15px; min-width: 30px; text-align: center; background: linear-gradient(135deg, #ffc0cb, #ffb6c1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 1px 2px rgba(214, 51, 132, 0.2); }
+
+        .product-title { font-size: 1.2em; font-weight: 600; color: #8b4159; }
+        .product-brand { color: #a0677a; font-size: 0.9em; margin-top: 4px; }
+        .product-price { color: #d63384; font-weight: 600; font-size: 1.1em; }
+        .product-details { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out, padding 0.5s ease-out; background: #fff0f3; padding: 0 25px; }
+        .product-card.open .product-details { max-height: 1000px; padding: 20px 25px; }
+        .product-description { margin-bottom: 20px; border-bottom: 1px solid #f8d7da; padding-bottom: 15px; color: #6f4e5b; }
+        .ingredients-title { font-weight: 600; margin-bottom: 15px; color: #d63384; }
+        .ingredient-item { margin-bottom: 12px; padding: 10px; border-radius: 8px; background: #fce4ec; border-left: 3px solid #ffb6c1; }
+        .ingredient-name { font-weight: 500; color: #8b4159; }
+        .ingredient-function { font-size: 0.9em; color: #a0677a; }
+        .ingredient-explanation { font-size: 0.9em; color: #b87890; margin-top: 5px; }
+        .loading, .error { text-align: center; padding: 50px; font-size: 1.2em; color: #6c757d; }
+        .last-updated { text-align: center; font-size: 0.8em; color: #adb5bd; margin-bottom: 20px; }
+
+        .product-name-clickable { cursor: pointer; transition: color 0.2s ease; }
+        .product-name-clickable:hover { color: #d63384; text-decoration: underline; }
+        
+        /* ランキング説明セクション */
+        .ranking-methodology { background: #fef7f7; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(248, 215, 218, 0.2); overflow: hidden; border: 1px solid #f8d7da; }
+        .methodology-toggle { padding: 15px 20px; background: #fff0f3; cursor: pointer; font-weight: 600; color: #8b4159; border-bottom: 1px solid #f8d7da; transition: background-color 0.2s ease; }
+        .methodology-toggle:hover { background: #fce4ec; }
+        .methodology-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out; }
+        .methodology-content.open { max-height: 2000px; }
+        .methodology-section { padding: 20px; border-bottom: 1px solid #f1f3f4; }
+        .methodology-section:last-child { border-bottom: none; }
+        .methodology-section h3 { color: #d63384; margin-bottom: 15px; font-size: 1.1em; }
+        .methodology-section ul { margin: 10px 0; padding-left: 20px; }
+        .methodology-section li { margin-bottom: 8px; line-height: 1.6; }
+        
+        /* 情報源グリッド */
+        .sources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; }
+        .source-category { background: #f8f9fa; padding: 15px; border-radius: 8px; }
+        .source-category strong { color: #495057; display: block; margin-bottom: 10px; }
+        .source-category ul { margin: 0; padding-left: 15px; }
+        .source-category li { margin-bottom: 6px; font-size: 0.9em; }
+        
+        /* ランキング算出要素 */
+        .ranking-factors { margin-top: 15px; }
+        .factor { display: flex; align-items: center; margin-bottom: 12px; padding: 12px; background: #f8f9fa; border-radius: 8px; }
+        .factor-weight { background: #0d6efd; color: white; padding: 4px 8px; border-radius: 4px; font-weight: bold; min-width: 50px; text-align: center; margin-right: 15px; }
+        .factor-name { font-weight: 600; margin-right: 10px; min-width: 120px; }
+        .factor-desc { color: #6c757d; font-size: 0.9em; }
+        
+        /* 商品詳細開閉スタイル */
+        .product-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 15px;
+        }
+        .product-toggle-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            border-top: 1px solid #f0f0f0;
+            background: #fafafa;
+        }
+        .product-toggle-section:hover { 
+            background-color: #f0f0f0; 
+        }
+        .product-toggle-text {
+            font-size: 0.9em;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        .product-toggle-arrow { 
+            transition: transform 0.3s ease; 
+            color: #6c757d; 
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .product-details { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.5s ease-out;
+            border-top: 1px solid #f0f0f0;
+        }
+        .product-card.open .product-details { 
+            max-height: 2000px; 
+            padding: 15px;
+        }
+        
+        /* モバイル価格表示改善 */
+        @media (max-width: 768px) {
+            .sources-grid { grid-template-columns: 1fr; }
+            .factor { flex-direction: column; align-items: flex-start; }
+            .factor-weight { margin-bottom: 8px; }
+            .product-price { 
+                text-align: right;
+            }
+            .product-price div {
+                white-space: nowrap;
+                margin: 2px 0;
+            }
+            .product-toggle-section {
+                padding: 8px 15px;
+                gap: 6px;
+            }
+            .product-toggle-text {
+                font-size: 0.8em;
+            }
+            .product-toggle-arrow {
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🌸 日本化妆品人气排行榜</h1>
+    <div class="last-updated" id="last-updated"></div>
+    
+    <!-- ランキング説明セクション -->
+    <div class="ranking-methodology">
+        <div class="methodology-toggle" onclick="toggleMethodology()">
+            📊 排行榜算法说明 <span id="methodology-arrow">▼</span>
+        </div>
+        <div class="methodology-content" id="methodology-content">
+            <div class="methodology-section">
+                <h3>🔍 数据收集方法</h3>
+                <ul>
+                    <li><strong>时间范围</strong>: 基于最近3个月的趋势数据</li>
+                    <li><strong>AI分析</strong>: 使用先进AI技术分析最新信息</li>
+                    <li><strong>实时更新</strong>: 每月更新，确保提供最新排行榜</li>
+                </ul>
+            </div>
+            
+            <div class="methodology-section">
+                <h3>📚 可信信息来源</h3>
+                <div class="sources-grid">
+                    <div class="source-category">
+                        <strong>美容专业媒体</strong>
+                        <ul>
+                            <li>美的.com（@BITEKI）</li>
+                            <li>@cosme（アットコスメ）</li>
+                            <li>MAQUIA（マキア）</li>
+                            <li>VOCE（ヴォーチェ）</li>
+                            <li>LiPS（リップス）</li>
+                        </ul>
+                    </div>
+                    <div class="source-category">
+                        <strong>行业数据</strong>
+                        <ul>
+                            <li>週刊粧業（行业专业杂志）</li>
+                            <li>百货店化妆品柜台销售额</li>
+                            <li>各品牌官方网站</li>
+                            <li>专业零售店销售数据</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="methodology-section">
+                <h3>⚖️ 排行榜计算标准</h3>
+                <div class="ranking-factors">
+                    <div class="factor">
+                        <span class="factor-weight">40%</span>
+                        <span class="factor-name">专业媒体评价</span>
+                        <span class="factor-desc">美容杂志和专业网站的评价</span>
+                    </div>
+                    <div class="factor">
+                        <span class="factor-weight">30%</span>
+                        <span class="factor-name">销售数据</span>
+                        <span class="factor-desc">百货店和专业店的销售业绩</span>
+                    </div>
+                    <div class="factor">
+                        <span class="factor-weight">20%</span>
+                        <span class="factor-name">用户评价</span>
+                        <span class="factor-desc">@cosme、LiPS等平台的用户口碑评价</span>
+                    </div>
+                    <div class="factor">
+                        <span class="factor-weight">10%</span>
+                        <span class="factor-name">趋势分析</span>
+                        <span class="factor-desc">社交媒体和搜索趋势的关注度</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="methodology-section">
+                <h3>🎯 可靠性保证</h3>
+                <ul>
+                    <li><strong>标明出处</strong>: 所有信息都标注来源</li>
+                    <li><strong>定期更新</strong>: 每月更新保持信息新鲜度</li>
+                    <li><strong>多角度分析</strong>: 综合评价多个可信信息源</li>
+                    <li><strong>透明度</strong>: 公开算法和信息来源</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="ranking-list">
+        <div class="loading">正在加载最新排名...</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', fetchRanking);
+
+        async function fetchRanking() {
+            const listDiv = document.getElementById('ranking-list');
+            const updatedDiv = document.getElementById('last-updated');
+            try {
+                const response = await fetch('/api/cosmetics/ranking');
+                const data = await response.json();
+                if (data.success) {
+                    // 日付表示を改善
+                    const lastUpdated = data.lastUpdated;
+                    if (lastUpdated) {
+                        try {
+                            const date = new Date(lastUpdated);
+                            if (!isNaN(date.getTime())) {
+                                const zhDate = date.toLocaleString('zh-CN', { 
+                                    year: 'numeric', 
+                                    month: 'long', 
+                                    day: 'numeric', 
+                                    hour: '2-digit', 
+                                    minute: '2-digit' 
+                                });
+                                const jaDate = date.toLocaleString('ja-JP', { 
+                                    year: 'numeric', 
+                                    month: 'long', 
+                                    day: 'numeric', 
+                                    hour: '2-digit', 
+                                    minute: '2-digit' 
+                                });
+                                updatedDiv.innerHTML = `最后更新: ${zhDate}`;
+                            } else {
+                                updatedDiv.textContent = '最后更新: 数据获取中...';
+                            }
+                        } catch (e) {
+                            updatedDiv.textContent = '最后更新: 数据获取中...';
+                        }
+                    } else {
+                        updatedDiv.textContent = '最后更新: 数据获取中...';
+                    }
+                    renderRanking(data.data, listDiv);
+                } else {
+                    listDiv.innerHTML = `<div class="error">加载失败: ${data.error}</div>`;
+                }
+            } catch (error) {
+                listDiv.innerHTML = `<div class="error">无法连接到服务器: ${error.message}</div>`;
+            }
+        }
+
+        function renderRanking(products, container) {
+            if (products.length === 0) {
+                container.innerHTML = `<div class="error">暂无排名数据。</div>`;
+                return;
+            }
+            container.innerHTML = products.map(product => `
+                <div class="product-card" id="product-${product.id}">
+                    <div class="product-header" onclick="toggleDetails('${product.id}')">
+                        <div class="product-info">
+                            <div class="product-rank">${product.ranking}</div>
+                            <div>
+                                <div class="product-title">
+                                    <span class="product-name-clickable" onclick="searchOnBaidu('${product.brand.chinese}', '${product.name.chinese}', event)" title="点击在百度搜索该产品">
+                                        ${product.name.chinese} 🔍
+                                    </span>
+                                    <br/>
+                                    <span style="font-size: 0.7em; font-weight: 400; color: #555;">
+                                        ${product.name.japanese}
+                                    </span>
+                                </div>
+                                <div class="product-brand">${product.brand.chinese}<br/><span style="font-size: 0.9em; font-weight: 400;">${product.brand.japanese}</span></div>
+                            </div>
+                        </div>
+                        <div class="product-price">
+                            <div>¥ ${product.price.jpy.toLocaleString()}</div>
+                            <div style="font-size: 0.8em; color: #6c757d;">(${Math.round(product.price.cny)}元)</div>
+                        </div>
+                    </div>
+                    <div class="product-toggle-section" onclick="toggleDetails('${product.id}')">
+                        <span class="product-toggle-arrow" id="arrow-left-${product.id}">▽</span>
+                        <span class="product-toggle-text">详细信息</span>
+                        <span class="product-toggle-arrow" id="arrow-right-${product.id}">▽</span>
+                    </div>
+                    <div class="product-details">
+                        <p class="product-description">${product.chineseDescription || product.description}</p>
+                        <div class="ingredients-title">成分信息</div>
+                        <div class="ingredients-list">
+                            ${product.ingredients ? product.ingredients.map(ing => `
+                                <div class="ingredient-item">
+                                    <div class="ingredient-name">${ing.chinese || ing.name} (${ing.inci})</div>
+                                    <div class="ingredient-function">作用: ${ing.function}</div>
+                                    <div class="ingredient-explanation">${ing.chineseExplanation || ''}</div>
+                                </div>
+                            `).join('') : '无成分信息'}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function toggleDetails(productId) {
+            const card = document.getElementById(`product-${productId}`);
+            const arrowLeft = document.getElementById(`arrow-left-${productId}`);
+            const arrowRight = document.getElementById(`arrow-right-${productId}`);
+            
+            if (card.classList.contains('open')) {
+                card.classList.remove('open');
+                arrowLeft.textContent = '▽';
+                arrowRight.textContent = '▽';
+                arrowLeft.style.transform = 'rotate(0deg)';
+                arrowRight.style.transform = 'rotate(0deg)';
+            } else {
+                card.classList.add('open');
+                arrowLeft.textContent = '△';
+                arrowRight.textContent = '△';
+                arrowLeft.style.transform = 'rotate(180deg)';
+                arrowRight.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        function searchOnBaidu(brand, productName, event) {
+            // イベントの伝播を停止（商品詳細の開閉を防ぐ）
+            event.stopPropagation();
+            
+            // 検索クエリを作成（ブランド名 + 商品名）
+            const searchQuery = `${brand} ${productName}`;
+            
+            // Baiduの検索URLを作成
+            const baiduUrl = `https://www.baidu.com/s?wd=${encodeURIComponent(searchQuery)}`;
+            
+            // 新しいタブで開く
+            window.open(baiduUrl, '_blank', 'noopener,noreferrer');
+            
+            console.log(`百度搜索: ${searchQuery}`);
+        }
+
+        function toggleMethodology() {
+            const content = document.getElementById('methodology-content');
+            const arrow = document.getElementById('methodology-arrow');
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                arrow.textContent = '▼';
+            } else {
+                content.classList.add('open');
+                arrow.textContent = '▲';
+            }
+        }
+
+
+    </script>
+</body>
+</html>

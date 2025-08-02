@@ -1,0 +1,674 @@
+{
+  "lastUpdated": "2025-08-02T06:28:08.039Z",
+  "exchangeRate": {
+    "jpy_to_cny": 0.0479
+  },
+  "products": [
+    {
+      "id": "prod_1754116069158_0",
+      "name": {
+        "japanese": "アルティミューン パワライジング セラム",
+        "chinese": "红妍肌活精华"
+      },
+      "brand": {
+        "japanese": "資生堂",
+        "chinese": "资生堂"
+      },
+      "category": "skincare",
+      "price": {
+        "jpy": 13200,
+        "cny": 632.28
+      },
+      "ranking": 1,
+      "description": "先進エイジングケア美容液で潤いと弾力UP",
+      "ingredients": [
+        {
+          "name": "ツバキ種子エキス",
+          "inci": "Camellia Japonica Seed Extract",
+          "function": "保湿剂",
+          "chinese": "山茶花种子提取物",
+          "chineseExplanation": "山茶花种子提取物具有良好的保湿效果，能够帮助肌肤保持水分，增强肌肤的柔软度和光滑度。"
+        },
+        {
+          "name": "アスペルギルス培養物",
+          "inci": "Aspergillus Ferment",
+          "function": "保湿剂",
+          "chinese": "曲霉发酵物",
+          "chineseExplanation": "曲霉发酵物富含多种营养成分，能够深层滋润肌肤，提升肌肤的水分含量，改善肌肤质感。"
+        },
+        {
+          "name": "グリセリン",
+          "inci": "Glycerin",
+          "function": "保湿剂",
+          "chinese": "甘油",
+          "chineseExplanation": "甘油是一种天然保湿成分，能够有效吸湿，帮助肌肤保持水分，防止干燥。"
+        },
+        {
+          "name": "BG（ブチレングリコール）",
+          "inci": "Butylene Glycol",
+          "function": "保湿剂",
+          "chinese": "丁二醇",
+          "chineseExplanation": "丁二醇具有良好的保湿性能，能够增强其他成分的渗透性，使肌肤更加滋润。"
+        },
+        {
+          "name": "ジメチコン",
+          "inci": "Dimethicone",
+          "function": "皮肤调理剂",
+          "chinese": "聚二甲基硅氧烷",
+          "chineseExplanation": "聚二甲基硅氧烷是一种皮肤调理剂，能够在肌肤表面形成保护膜，锁住水分，提升肌肤的光滑感。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "国内化粧品メーカー売上高上位30社ランキング - 週刊粧業",
+          "url": "https://www.syogyo.jp/matome/2024/07/post_039095",
+          "date": "2025-01-17",
+          "type": "ranking"
+        },
+        {
+          "title": "2025年 上半期ベストコスメ | 美的.com",
+          "url": "https://www.biteki.com/best-cosmetic/first-half",
+          "date": "2025-08-01",
+          "type": "ranking"
+        }
+      ],
+      "chineseDescription": "这款产品含有多种保湿成分，能够深层滋润肌肤，提升肌肤的水分含量和光滑度，适合各种肌肤类型使用。"
+    },
+    {
+      "id": "prod_1754116069159_1",
+      "name": {
+        "japanese": "ホワイトショット セラムUV",
+        "chinese": "美白聚光精华防晒乳"
+      },
+      "brand": {
+        "japanese": "ポーラ",
+        "chinese": "POLA"
+      },
+      "category": "skincare",
+      "price": {
+        "jpy": 6600,
+        "cny": 316.14
+      },
+      "ranking": 2,
+      "description": "攻めの美白・美肌ケアを叶える新作UV美容液",
+      "ingredients": [
+        {
+          "name": "トラネキサム酸",
+          "inci": "Tranexamic Acid",
+          "function": "美白有效成分",
+          "chinese": "氨甲环酸",
+          "chineseExplanation": "氨甲环酸是一种有效的美白成分，可以抑制黑色素的生成，帮助改善肤色不均和暗沉问题。"
+        },
+        {
+          "name": "グリチルリチン酸2K",
+          "inci": "Dipotassium Glycyrrhizate",
+          "function": "肌肤修复成分",
+          "chinese": "甘草酸二钾",
+          "chineseExplanation": "甘草酸二钾具有抗炎和舒缓肌肤的作用，能够有效防止肌肤干燥和刺激，适合敏感肌肤使用。"
+        },
+        {
+          "name": "ベヘニルアルコール",
+          "inci": "Behenyl Alcohol",
+          "function": "保湿剂",
+          "chinese": "贝海醇",
+          "chineseExplanation": "贝海醇是一种天然的保湿成分，能够在肌肤表面形成保护膜，锁住水分，保持肌肤的水润感。"
+        },
+        {
+          "name": "ワセリン",
+          "inci": "Petrolatum",
+          "function": "保湿剂",
+          "chinese": "凡士林",
+          "chineseExplanation": "凡士林是一种有效的保湿成分，能够深层滋润肌肤，防止水分流失，适合干燥肌肤使用。"
+        },
+        {
+          "name": "酸化チタン",
+          "inci": "Titanium Dioxide",
+          "function": "紫外线防护成分",
+          "chinese": "二氧化钛",
+          "chineseExplanation": "二氧化钛是一种物理防晒成分，能够有效阻挡紫外线，保护肌肤免受阳光伤害。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "国内化粧品メーカー売上高上位30社ランキング - 週刊粧業",
+          "url": "https://www.syogyo.jp/matome/2024/07/post_039095",
+          "date": "2025-01-17",
+          "type": "ranking"
+        },
+        {
+          "title": "2025年 上半期ベストコスメ | 美的.com",
+          "url": "https://www.biteki.com/best-cosmetic/first-half",
+          "date": "2025-08-01",
+          "type": "ranking"
+        }
+      ],
+      "chineseDescription": "这款「白皙亮肤精华UV」具有美白、保湿和防晒的多重功效，适合希望改善肤色和保护肌肤的用户。"
+    },
+    {
+      "id": "prod_1754116069159_2",
+      "name": {
+        "japanese": "シグニチャー カラー アイズ",
+        "chinese": "四色眼影盘"
+      },
+      "brand": {
+        "japanese": "スック",
+        "chinese": "SUQQU"
+      },
+      "category": "makeup",
+      "price": {
+        "jpy": 7700,
+        "cny": 368.83
+      },
+      "ranking": 3,
+      "description": "多機能パレットで旬の目元を叶える人気品",
+      "ingredients": [
+        {
+          "name": "マイカ",
+          "inci": "Mica",
+          "function": "着色剂和改善触感",
+          "chinese": "云母",
+          "chineseExplanation": "云母是一种天然矿物，能够为化妆品提供光泽和色彩，同时改善产品的触感，使其更加顺滑。"
+        },
+        {
+          "name": "タルク",
+          "inci": "Talc",
+          "function": "着色剂和改善触感",
+          "chinese": "滑石粉",
+          "chineseExplanation": "滑石粉是一种天然矿物，常用于化妆品中以增加光滑感和吸湿性，帮助产品更好地附着在肌肤上。"
+        },
+        {
+          "name": "シア脂",
+          "inci": "Butyrospermum Parkii (Shea) Butter",
+          "function": "保湿剂",
+          "chinese": "乳木果油",
+          "chineseExplanation": "乳木果油富含脂肪酸和维生素，能够深层滋润肌肤，保持肌肤的水分，适合干燥肌肤使用。"
+        },
+        {
+          "name": "ヒアルロン酸Na",
+          "inci": "Sodium Hyaluronate",
+          "function": "保湿剂",
+          "chinese": "透明质酸钠",
+          "chineseExplanation": "透明质酸钠是一种强效保湿成分，能够吸引并锁住水分，使肌肤保持水润和弹性。"
+        },
+        {
+          "name": "ホホバ種子油",
+          "inci": "Simmondsia Chinensis (Jojoba) Seed Oil",
+          "function": "保湿剂",
+          "chinese": "霍霍巴种子油",
+          "chineseExplanation": "霍霍巴种子油与肌肤的天然油脂相似，能够有效滋润肌肤，防止水分流失，同时不油腻。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "国内化粧品メーカー売上高上位30社ランキング - 週刊粧業",
+          "url": "https://www.syogyo.jp/matome/2024/07/post_039095",
+          "date": "2025-01-17",
+          "type": "ranking"
+        },
+        {
+          "title": "2025年 上半期ベストコスメ | 美的.com",
+          "url": "https://www.biteki.com/best-cosmetic/first-half",
+          "date": "2025-08-01",
+          "type": "ranking"
+        }
+      ],
+      "chineseDescription": "这款化妆品“签名色彩眼影”结合了多种天然成分，提供持久的色彩和卓越的保湿效果，适合各种肌肤类型使用。"
+    },
+    {
+      "id": "prod_1754116069159_3",
+      "name": {
+        "japanese": "チャンス オー スプランディド オードゥ パルファム",
+        "chinese": "香奈儿邂逅柔情绚丽香水"
+      },
+      "brand": {
+        "japanese": "シャネル",
+        "chinese": "香奈儿"
+      },
+      "category": "fragrance",
+      "price": {
+        "jpy": 16400,
+        "cny": 785.56
+      },
+      "ranking": 4,
+      "description": "10年ぶり新作、華やかで印象的な香り",
+      "ingredients": [
+        {
+          "name": "エタノール",
+          "inci": "Alcohol",
+          "function": "溶剂和基剂",
+          "chinese": "乙醇",
+          "chineseExplanation": "乙醇是一种常用的溶剂，能够帮助其他成分更好地溶解和混合，同时也具有一定的抗菌作用。"
+        },
+        {
+          "name": "香料",
+          "inci": "Parfum (Fragrance)",
+          "function": "香味成分",
+          "chinese": "香料",
+          "chineseExplanation": "香料用于赋予产品香气，使使用者在使用时感到愉悦。"
+        },
+        {
+          "name": "水",
+          "inci": "Aqua (Water)",
+          "function": "溶剂",
+          "chinese": "水",
+          "chineseExplanation": "水是化妆品中最常见的溶剂，能够帮助其他成分溶解并保持产品的湿润性。"
+        },
+        {
+          "name": "t－ブチルメトキシジベンゾイルメタン",
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "function": "紫外线吸收剂",
+          "chinese": "t-丁基甲氧基二苯甲酮",
+          "chineseExplanation": "这种成分能够有效吸收紫外线，帮助保护皮肤免受阳光伤害，减少晒伤和皮肤老化的风险。"
+        },
+        {
+          "name": "ホワイトムスク",
+          "inci": "Musk (合成ムスク:商標等複数あり)",
+          "function": "香り付け成分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "国内化粧品メーカー売上高上位30社ランキング - 週刊粧業",
+          "url": "https://www.syogyo.jp/matome/2024/07/post_039095",
+          "date": "2025-01-17",
+          "type": "ranking"
+        },
+        {
+          "title": "2025年 上半期ベストコスメ | 美的.com",
+          "url": "https://www.biteki.com/best-cosmetic/first-half",
+          "date": "2025-08-01",
+          "type": "ranking"
+        }
+      ],
+      "chineseDescription": "这款香水以其独特的香气和有效的紫外线防护而闻名，适合日常使用，能够为您带来清新和愉悦的感受。"
+    },
+    {
+      "id": "prod_1754116069159_4",
+      "name": {
+        "japanese": "ラ コレクシオン プリヴェ クリスチャン ディオール",
+        "chinese": "迪奥萃·珍藏香水系列"
+      },
+      "brand": {
+        "japanese": "ディオール",
+        "chinese": "迪奥"
+      },
+      "category": "fragrance",
+      "price": {
+        "jpy": 33000,
+        "cny": 1580.7
+      },
+      "ranking": 5,
+      "description": "上質感漂う特別なフレグランスコレクション",
+      "ingredients": [
+        {
+          "name": "水",
+          "inci": "Aqua/Water",
+          "function": "溶剤"
+        },
+        {
+          "name": "エタノール",
+          "inci": "Alcohol",
+          "function": "溶剤・揮発性キャリア"
+        },
+        {
+          "name": "香料",
+          "inci": "Parfum/Fragrance",
+          "function": "芳香成分"
+        },
+        {
+          "name": "リモネン",
+          "inci": "Limonene",
+          "function": "香料・溶剤"
+        },
+        {
+          "name": "リナロール",
+          "inci": "Linalool",
+          "function": "香料"
+        }
+      ],
+      "sources": [
+        {
+          "title": "国内化粧品メーカー売上高上位30社ランキング - 週刊粧業",
+          "url": "https://www.syogyo.jp/matome/2024/07/post_039095",
+          "date": "2025-01-17",
+          "type": "ranking"
+        },
+        {
+          "title": "2025年 上半期ベストコスメ | 美的.com",
+          "url": "https://www.biteki.com/best-cosmetic/first-half",
+          "date": "2025-08-01",
+          "type": "ranking"
+        }
+      ],
+      "chineseDescription": "这款‘拉 科勒克西翁 私人系列’香水以其独特的香气和高品质成分而闻名，能够为用户提供愉悦的使用体验。"
+    },
+    {
+      "id": "prod_1754116069159_5",
+      "name": {
+        "japanese": "ザ ファンデーション",
+        "chinese": "纪梵希恒久粉底液"
+      },
+      "brand": {
+        "japanese": "アディクション",
+        "chinese": "ADDICTION"
+      },
+      "category": "makeup",
+      "price": {
+        "jpy": 6600,
+        "cny": 316.14
+      },
+      "ranking": 6,
+      "description": "高密着処方で自然な艶肌を演出するファンデ",
+      "ingredients": [
+        {
+          "name": "ヒアルロン酸Na",
+          "inci": "Sodium Hyaluronate",
+          "function": "保湿剤"
+        },
+        {
+          "name": "ジパルミチン酸アスコルビル",
+          "inci": "Ascorbyl Dipalmitate",
+          "function": "抗酸化剤"
+        },
+        {
+          "name": "カニナバラ果実エキス",
+          "inci": "Rosa Canina Fruit Extract",
+          "function": "保湿剤"
+        },
+        {
+          "name": "ゴマ種子油",
+          "inci": "Sesamum Indicum (Sesame) Seed Oil",
+          "function": "エモリエント剤"
+        },
+        {
+          "name": "トコフェロール",
+          "inci": "Tocopherol",
+          "function": "抗酸化剤"
+        }
+      ],
+      "sources": [
+        {
+          "title": "国内化粧品メーカー売上高上位30社ランキング - 週刊粧業",
+          "url": "https://www.syogyo.jp/matome/2024/07/post_039095",
+          "date": "2025-01-17",
+          "type": "ranking"
+        },
+        {
+          "title": "2025年 上半期ベストコスメ | 美的.com",
+          "url": "https://www.biteki.com/best-cosmetic/first-half",
+          "date": "2025-08-01",
+          "type": "ranking"
+        }
+      ],
+      "chineseDescription": "这款化妆品「ザ ファンデーション」结合了多种保湿和抗氧化成分，能够有效滋润肌肤，抵御衰老，保持肌肤的健康与光泽。"
+    },
+    {
+      "id": "prod_1754116069159_6",
+      "name": {
+        "japanese": "ブライトニング イマキュレート セラムZ",
+        "chinese": "ALBION雪晶美白精华"
+      },
+      "brand": {
+        "japanese": "アルビオン",
+        "chinese": "ALBION"
+      },
+      "category": "skincare",
+      "price": {
+        "jpy": 16500,
+        "cny": 790.35
+      },
+      "ranking": 7,
+      "description": "集中美白アプローチで透明感際立つ新世代",
+      "ingredients": [
+        {
+          "name": "コウジ酸",
+          "inci": "Kojic Acid",
+          "function": "美白有效成分",
+          "chinese": "曲酸",
+          "chineseExplanation": "曲酸是一种天然成分，能够抑制黑色素的生成，从而达到美白效果。它常用于改善肤色不均和淡化色斑。"
+        },
+        {
+          "name": "オレイン酸エチル",
+          "inci": "Ethyl Oleate",
+          "function": "保湿剂",
+          "chinese": "乙基油酸酯",
+          "chineseExplanation": "乙基油酸酯是一种优良的保湿成分，能够帮助皮肤保持水分，增强皮肤的柔软性和光滑度。"
+        },
+        {
+          "name": "ユキノシタエキス",
+          "inci": "Saxifraga Sarmentosa Extract",
+          "function": "保湿剂",
+          "chinese": "雪耳提取物",
+          "chineseExplanation": "雪耳提取物富含多种营养成分，能够深层滋润皮肤，改善皮肤的水分含量，使皮肤更加光滑和柔软。"
+        },
+        {
+          "name": "アシタバエキス",
+          "inci": "Angelica Keiskei Leaf/Stem Extract",
+          "function": "保湿剂",
+          "chinese": "明日叶提取物",
+          "chineseExplanation": "明日叶提取物具有很好的保湿效果，能够帮助皮肤抵御干燥，保持水润状态，同时也有助于舒缓肌肤。"
+        },
+        {
+          "name": "トウニンエキス",
+          "inci": "Persicae Semen Extract",
+          "function": "整肌成分",
+          "chinese": "桃仁提取物",
+          "chineseExplanation": "桃仁提取物有助于改善肌肤质地，促进血液循环，帮助肌肤恢复活力，令肌肤更加光滑细腻。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "国内化粧品メーカー売上高上位30社ランキング - 週刊粧業",
+          "url": "https://www.syogyo.jp/matome/2024/07/post_039095",
+          "date": "2025-01-17",
+          "type": "ranking"
+        },
+        {
+          "title": "2025年 上半期ベストコスメ | 美的.com",
+          "url": "https://www.biteki.com/best-cosmetic/first-half",
+          "date": "2025-08-01",
+          "type": "ranking"
+        }
+      ],
+      "chineseDescription": "这款“亮白完美精华Z”结合了多种有效成分，能够深层滋润肌肤，同时具有美白效果，帮助改善肤色不均和干燥问题。"
+    },
+    {
+      "id": "prod_1754116069159_7",
+      "name": {
+        "japanese": "レチノショット マスク",
+        "chinese": "POLA视黄醇面膜"
+      },
+      "brand": {
+        "japanese": "ポーラ",
+        "chinese": "POLA"
+      },
+      "category": "skincare",
+      "price": {
+        "jpy": 8800,
+        "cny": 421.52
+      },
+      "ranking": 8,
+      "description": "レチノール配合でハリと輝き溢れる肌へ導く",
+      "ingredients": [
+        {
+          "name": "レチノール",
+          "inci": "Retinol",
+          "function": "抗皱成分",
+          "chinese": "视黄醇",
+          "chineseExplanation": "视黄醇是一种有效的抗衰老成分，能够促进皮肤细胞的更新，减少细纹和皱纹的出现，提升肌肤的光滑度和紧致感。"
+        },
+        {
+          "name": "パルミチン酸レチノール",
+          "inci": "Retinyl Palmitate",
+          "function": "抗衰老成分",
+          "chinese": "棕榈酸视黄酯",
+          "chineseExplanation": "棕榈酸视黄酯是一种温和的维生素A衍生物，能够帮助改善皮肤的弹性，减少衰老迹象，适合敏感肌肤使用。"
+        },
+        {
+          "name": "ナイアシンアミド",
+          "inci": "Niacinamide",
+          "function": "美白有效成分",
+          "chinese": "烟酰胺",
+          "chineseExplanation": "烟酰胺具有美白和均匀肤色的效果，同时能够增强皮肤屏障，改善皮肤的水分保持能力，适合各种肤质。"
+        },
+        {
+          "name": "ヒアルロン酸Na",
+          "inci": "Sodium Hyaluronate",
+          "function": "保湿剂",
+          "chinese": "透明质酸钠",
+          "chineseExplanation": "透明质酸钠是一种强效保湿成分，能够深层滋润肌肤，保持水分，令肌肤柔软光滑，适合干燥肌肤使用。"
+        },
+        {
+          "name": "グリセリン",
+          "inci": "Glycerin",
+          "function": "保湿剂",
+          "chinese": "甘油",
+          "chineseExplanation": "甘油是一种天然保湿成分，能够吸引水分并锁住水分，帮助保持肌肤的水润状态，适合所有肤质。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "国内化粧品メーカー売上高上位30社ランキング - 週刊粧業",
+          "url": "https://www.syogyo.jp/matome/2024/07/post_039095",
+          "date": "2025-01-17",
+          "type": "ranking"
+        },
+        {
+          "title": "2025年 上半期ベストコスメ | 美的.com",
+          "url": "https://www.biteki.com/best-cosmetic/first-half",
+          "date": "2025-08-01",
+          "type": "ranking"
+        }
+      ],
+      "chineseDescription": "这款「レチノショット マスク」是一款集抗衰老、美白和保湿于一体的面膜，适合希望改善肌肤状态的用户。"
+    },
+    {
+      "id": "prod_1754116069159_8",
+      "name": {
+        "japanese": "DEW タンサー",
+        "chinese": "DEW拉提精华"
+      },
+      "brand": {
+        "japanese": "カネボウ",
+        "chinese": "佳丽宝"
+      },
+      "category": "skincare",
+      "price": {
+        "jpy": 4950,
+        "cny": 237.1
+      },
+      "ranking": 9,
+      "description": "濃密な潤いでふっくら肌に整える新感触美容液",
+      "ingredients": [
+        {
+          "name": "ヒアルロン酸Na",
+          "inci": "Sodium Hyaluronate",
+          "function": "保湿剤"
+        },
+        {
+          "name": "グリセリン",
+          "inci": "Glycerin",
+          "function": "保湿剤"
+        },
+        {
+          "name": "加水分解コラーゲン",
+          "inci": "Hydrolyzed Collagen",
+          "function": "保湿剤"
+        },
+        {
+          "name": "BG",
+          "inci": "Butylene Glycol",
+          "function": "保湿剤"
+        },
+        {
+          "name": "DPG",
+          "inci": "Dipropylene Glycol",
+          "function": "保湿剤"
+        }
+      ],
+      "sources": [
+        {
+          "title": "国内化粧品メーカー売上高上位30社ランキング - 週刊粧業",
+          "url": "https://www.syogyo.jp/matome/2024/07/post_039095",
+          "date": "2025-01-17",
+          "type": "ranking"
+        },
+        {
+          "title": "2025年 上半期ベストコスメ | 美的.com",
+          "url": "https://www.biteki.com/best-cosmetic/first-half",
+          "date": "2025-08-01",
+          "type": "ranking"
+        }
+      ],
+      "chineseDescription": "DEW タンサー是一款专注于深层保湿的化妆品，含有多种有效的保湿成分，能够帮助肌肤保持水润和光滑。"
+    },
+    {
+      "id": "prod_1754116069159_9",
+      "name": {
+        "japanese": "フローラノーティス ジルスチュアート オードパルファン",
+        "chinese": "芙罗拉诺缇丝香氛"
+      },
+      "brand": {
+        "japanese": "ジルスチュアート",
+        "chinese": "JILL STUART"
+      },
+      "category": "fragrance",
+      "price": {
+        "jpy": 6380,
+        "cny": 305.6
+      },
+      "ranking": 10,
+      "description": "甘く華やかな香りで日常を彩る話題の香水",
+      "ingredients": [
+        {
+          "name": "エタノール",
+          "inci": "Alcohol",
+          "function": "溶剂",
+          "chinese": "乙醇",
+          "chineseExplanation": "乙醇是一种常用的溶剂，能够帮助其他成分更好地溶解和混合，同时也具有一定的抗菌作用。"
+        },
+        {
+          "name": "香料",
+          "inci": "Fragrance (Parfum)",
+          "function": "香味成分",
+          "chinese": "香料",
+          "chineseExplanation": "香料用于赋予产品愉悦的香气，提升使用体验，但可能对敏感肌肤造成刺激。"
+        },
+        {
+          "name": "水",
+          "inci": "Water (Aqua)",
+          "function": "溶剂",
+          "chinese": "水",
+          "chineseExplanation": "水是化妆品中最常见的溶剂，能够帮助其他成分溶解，保持产品的湿润性。"
+        },
+        {
+          "name": "モクセイ花エキス",
+          "inci": "Osmanthus Fragrans Flower Extract",
+          "function": "保湿剂、芳香成分",
+          "chinese": "桂花提取物",
+          "chineseExplanation": "桂花提取物具有良好的保湿效果，同时散发出淡雅的香气，能够舒缓肌肤，提升产品的整体感受。"
+        },
+        {
+          "name": "BHT",
+          "inci": "Butylated Hydroxytoluene",
+          "function": "酸化防止剤"
+        }
+      ],
+      "sources": [
+        {
+          "title": "国内化粧品メーカー売上高上位30社ランキング - 週刊粧業",
+          "url": "https://www.syogyo.jp/matome/2024/07/post_039095",
+          "date": "2025-01-17",
+          "type": "ranking"
+        },
+        {
+          "title": "2025年 上半期ベストコスメ | 美的.com",
+          "url": "https://www.biteki.com/best-cosmetic/first-half",
+          "date": "2025-08-01",
+          "type": "ranking"
+        }
+      ],
+      "chineseDescription": "这款「フローラノーティス ジルスチュアート オードパルファン」香水以其优雅的桂花香气和保湿成分，为用户提供了愉悦的使用体验，适合日常使用。"
+    }
+  ]
+}
