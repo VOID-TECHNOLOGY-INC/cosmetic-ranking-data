@@ -32,10 +32,11 @@ app.get('/debug/env', (req, res) => {
 // 日本の人気化粧品ランキングを取得
 app.get('/api/cosmetics/ranking', async (req, res) => {
     try {
-        const ranking = await cosmeticsService.getPopularCosmetics();
+        const dbInfo = await cosmeticsService.getDatabaseInfo();
         res.json({
             success: true,
-            data: ranking,
+            data: dbInfo.products,
+            lastUpdated: dbInfo.lastUpdated,
             message: '化粧品ランキングを取得しました'
         });
     }

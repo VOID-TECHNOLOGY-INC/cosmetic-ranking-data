@@ -15,9 +15,11 @@ export interface CosmeticProduct {
   };
   ranking: number;
   description?: string;
+  imageUrl?: string;
   ingredients?: Ingredient[];
   japaneseDescription?: string;
   chineseDescription?: string;
+  purchaseLinks?: PurchaseLink[];
   sources?: SourceInfo[];
 }
 
@@ -25,7 +27,7 @@ export interface SourceInfo {
   title: string;
   url: string;
   date?: string;
-  type: 'ranking' | 'ingredients';
+  type: 'ranking' | 'ingredients' | 'purchase';
 }
 
 export interface Ingredient {
@@ -76,4 +78,11 @@ export interface CosmeticsDatabase {
         jpy_to_cny: number;
     };
     products: CosmeticProduct[];
+}
+
+export interface PurchaseLink {
+  name: string; // 例: 'Amazon.co.jp', '楽天市場', 'Yahoo!ショッピング', '公式サイト', '@cosme SHOP'
+  url: string;
+  price?: string; // 表示金額など（任意）
+  availability?: string; // 在庫状況など（任意）
 }

@@ -1,5 +1,5 @@
 // src/scripts/IngredientFetcher.ts
-import { Ingredient } from '../types/Cosmetics';
+import { Ingredient, SourceInfo } from '../types/Cosmetics';
 import { PerplexityClient } from './PerplexityClient';
 
 export class IngredientFetcher {
@@ -9,18 +9,19 @@ export class IngredientFetcher {
     this.perplexityClient = new PerplexityClient();
   }
 
-  async fetchIngredients(productName: string, brand: string): Promise<Ingredient[]> {
+  async fetchIngredients(productName: string, brand: string): Promise<{ ingredients: Ingredient[]; sources: SourceInfo[] }> {
     console.log(`  > Perplexityに '${brand} - ${productName}' の成分を問い合わせ中...`);
-    const prompt = `日本の化粧品「${brand} - ${productName}」の主な有効成分を5つまで、以下のJSON形式で返してください。
-- 成分名(name)は日本語でお願いします。
-- 国際的な成分名(inci)も記載してください。
-- 成分の役割(function)は日本語で「保湿剤」「美白有効成分」のように記載してください。
-- 追加のテキストは不要です。必ず以下の形式で出力してください：
+    const prompt = `请仅以JSON数组返回日本化妆品「${brand} - ${productName}」的主要有效成分（最多5个）：
+要求：
+- name 使用中文
+- inci 使用国际通用INCI名称
+- function 使用中文（例如：保湿、美白有效成分、抗氧化、舒缓等）
+严格只输出以下JSON格式：
 [
   {
     "name": "成分名",
     "inci": "INCI Name",
-    "function": "成分の役割"
+    "function": "成分的角色"
   }
 ]`;
 
@@ -32,16 +33,25 @@ export class IngredientFetcher {
       if (response.citations && response.citations.length > 0) {
         console.log(`    📚 成分情報の出典: ${response.citations.length}件`);
       }
-      
-      return ingredients.map((ing: any) => ({
+
+      const mappedIngredients: Ingredient[] = ingredients.map((ing: any) => ({
         name: ing.name || '不明',
         inci: ing.inci || 'N/A',
         function: ing.function || '不明',
       }));
+
+      const sources: SourceInfo[] = (response.citations || []).slice(0, 3).map((c: any) => ({
+        title: c.title || '成分情報',
+        url: c.url || '',
+        date: c.date || '',
+        type: 'ingredients',
+      }));
+
+      return { ingredients: mappedIngredients, sources };
     } catch (error) {
       console.error(`  > Perplexityからの成分取得に失敗: ${productName}`, error);
-      // エラーが発生した場合は空の配列を返す
-      return [];
+      // エラーが発生した場合は空で返す
+      return { ingredients: [], sources: [] };
     }
   }
 }

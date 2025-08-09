@@ -1,6 +1,10 @@
-import { Ingredient } from '../types/Cosmetics';
+import { Ingredient, SourceInfo } from '../types/Cosmetics';
 export declare class IngredientFetcher {
-    fetchIngredients(productName: string, brand: string): Promise<Ingredient[]>;
-    private getMockIngredients;
+    private perplexityClient;
+    constructor();
+    fetchIngredients(productName: string, brand: string): Promise<{
+        ingredients: Ingredient[];
+        sources: SourceInfo[];
+    }>;
 }
 //# sourceMappingURL=IngredientFetcher.d.ts.map

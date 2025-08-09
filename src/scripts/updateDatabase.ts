@@ -5,7 +5,9 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 import { RankingFetcher } from './RankingFetcher';
 import { IngredientFetcher } from './IngredientFetcher';
+import { WhereToBuyFetcher } from './WhereToBuyFetcher';
 import { Translator } from './Translator';
+import { ImageGenerator } from './ImageGenerator';
 import { CosmeticProduct, Ingredient } from '../types/Cosmetics';
 
 const DB_PATH = path.join(__dirname, '..', 'data', 'cosmetics-db.json');
@@ -14,6 +16,8 @@ class DatabaseUpdater {
   private rankingFetcher = new RankingFetcher();
   private ingredientFetcher = new IngredientFetcher();
   private translator = new Translator();
+  private whereToBuyFetcher = new WhereToBuyFetcher();
+  private imageGenerator = new ImageGenerator();
 
   async runUpdate() {
     console.log('🚀 データベース更新プロセス開始...');
@@ -33,9 +37,9 @@ class DatabaseUpdater {
         console.log(`${logPrefix} 🔍 商品処理中: ${brandName} - ${productName}`);
         
         // 成分情報を取得
-        const ingredients = await this.ingredientFetcher.fetchIngredients(productName, brandName);
-        product.ingredients = ingredients;
-        console.log(`  ${logPrefix} ✅ 成分取得完了: ${ingredients.length}件`);
+        const ingResult = await this.ingredientFetcher.fetchIngredients(productName, brandName);
+        product.ingredients = ingResult.ingredients;
+        console.log(`  ${logPrefix} ✅ 成分取得完了: ${ingResult.ingredients.length}件`);
 
         // 出典情報を追加
         product.sources = [];
@@ -51,11 +55,30 @@ class DatabaseUpdater {
           });
         }
 
+        // 成分情報の出典を追加
+        if (ingResult.sources && ingResult.sources.length > 0) {
+          ingResult.sources.forEach((s) => product.sources!.push(s));
+        }
+
+        // 购买渠道は現状スキップ
+        product.purchaseLinks = [];
+
+        // 画像生成（存在しない場合のみ生成）
+        try {
+          const url = await this.imageGenerator.ensureProductImage(product as unknown as CosmeticProduct);
+          if (url) {
+            (product as any).imageUrl = url;
+            console.log(`  ${logPrefix} 🖼️ 画像セット: ${url}`);
+          }
+        } catch (e) {
+          console.log(`  ${logPrefix} ⚠️ 画像生成スキップ`);
+        }
+
         // 成分情報を中国語に翻訳
-        if (ingredients.length > 0) {
+        if (ingResult.ingredients.length > 0) {
           console.log(`  ${logPrefix} 🈳 翻訳中...`);
           try {
-            const translation = await this.translator.translate(ingredients, productName);
+            const translation = await this.translator.translate(ingResult.ingredients, productName);
             product.chineseDescription = translation.summary;
             product.ingredients = product.ingredients.map((ing: Ingredient) => {
               const translatedIng = translation.translatedIngredients.find((t: any) => t.inci === ing.inci);

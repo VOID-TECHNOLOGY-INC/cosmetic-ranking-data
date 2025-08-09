@@ -41,9 +41,9 @@ export class RankingFetcher {
     const prompt = `${startYear}年${startMonth}月〜${currentYear}年${currentMonth}月（直近3ヶ月間）の日本の化粧品ランキングトップ10を、以下のJSON形式で返してください。
 
 【情報源の指定】
-以下の信頼できる美容メディア・専門サイトからの情報を優先してください：
+以下の信頼できる美容メディア・専門サイトからの情報を優先してください（優先度順）：
+- @cosme（アットコスメ）公式のランキング・受賞ページ（最優先）
 - 美的.com（@BITEKI）
-- @cosme（アットコスメ）
 - MAQUIA（マキア）
 - VOCE（ヴォーチェ）
 - LiPS（リップス）
@@ -51,11 +51,18 @@ export class RankingFetcher {
 - 資生堂、ポーラ、コスメデコルテ等の公式サイト
 - 百貨店コスメカウンター売上データ
 
+【ランキング算出ルール】
+以下の重み付けで総合スコアを算出して上位10件を選定してください：
+- 専門メディア評価: 40%
+- 販売データ: 30%
+- ユーザー評価（@cosme、LiPS 等）: 20%
+- トレンド（SNS・検索動向）: 10%
+
 【出力要件】
 - 必ず実在する具体的な商品名を挙げてください。
 - nameとbrandには、日本語(japanese)と公式な中国語(chinese)の両方を含めてください。
 - 日本円の価格(jpy)は必ず数値で記載してください。
-- 説明(description)は日本語で15文字以上、30文字以内でお願いします。
+- 説明(description)は必ず中国語で15〜30字で記載してください。
 - categoryは 'skincare', 'makeup', 'haircare', 'fragrance' のいずれか適切なものを選択してください。
 - 追加のテキストは不要です。必ず以下の形式で出力してください：
 
@@ -70,7 +77,7 @@ export class RankingFetcher {
   }
 ]`;
 
-    console.log('  > Perplexityにランキングを問い合わせ中...');
+    console.log('  > Perplexityにランキングを問い合わせ中...（@cosme最優先）');
     const response = await this.perplexityClient.askWithCitations(prompt);
     const rawProducts = response.data;
     const rankingSources = response.searchResults || [];

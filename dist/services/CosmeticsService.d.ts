@@ -1,4 +1,8 @@
 import { CosmeticProduct, CosmeticCategory } from '../types/Cosmetics';
+interface CosmeticsDatabase {
+    lastUpdated: string;
+    products: CosmeticProduct[];
+}
 export declare class CosmeticsService {
     private database;
     constructor();
@@ -10,6 +14,10 @@ export declare class CosmeticsService {
      * 全ての化粧品ランキングを取得
      */
     getPopularCosmetics(): Promise<CosmeticProduct[]>;
+    /**
+     * データベース全体を取得（lastUpdated含む）
+     */
+    getDatabaseInfo(): Promise<CosmeticsDatabase>;
     /**
      * カテゴリ別に化粧品を取得
      */
@@ -23,4 +31,5 @@ export declare class CosmeticsService {
      */
     getDbLastUpdated(): string;
 }
+export {};
 //# sourceMappingURL=CosmeticsService.d.ts.map

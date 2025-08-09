@@ -32,6 +32,12 @@ class CosmeticsService {
         return this.database.products;
     }
     /**
+     * データベース全体を取得（lastUpdated含む）
+     */
+    async getDatabaseInfo() {
+        return this.database;
+    }
+    /**
      * カテゴリ別に化粧品を取得
      */
     async getCosmeticsByCategory(category) {

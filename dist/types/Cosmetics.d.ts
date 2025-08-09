@@ -1,16 +1,32 @@
 export interface CosmeticProduct {
     id: string;
-    name: string;
-    brand: string;
+    name: {
+        japanese: string;
+        chinese: string;
+    };
+    brand: {
+        japanese: string;
+        chinese: string;
+    };
     category: CosmeticCategory;
-    price: number;
-    priceRange: string;
+    price: {
+        jpy: number;
+        cny: number;
+    };
     ranking: number;
     description?: string;
-    ingredients?: Ingredient[];
     imageUrl?: string;
+    ingredients?: Ingredient[];
     japaneseDescription?: string;
     chineseDescription?: string;
+    purchaseLinks?: PurchaseLink[];
+    sources?: SourceInfo[];
+}
+export interface SourceInfo {
+    title: string;
+    url: string;
+    date?: string;
+    type: 'ranking' | 'ingredients' | 'purchase';
 }
 export interface Ingredient {
     name: string;
@@ -48,5 +64,18 @@ export interface TranslationResponse {
     summary: string;
     safetyAssessment: string;
     recommendedFor: string[];
+}
+export interface CosmeticsDatabase {
+    lastUpdated: string;
+    exchangeRate: {
+        jpy_to_cny: number;
+    };
+    products: CosmeticProduct[];
+}
+export interface PurchaseLink {
+    name: string;
+    url: string;
+    price?: string;
+    availability?: string;
 }
 //# sourceMappingURL=Cosmetics.d.ts.map

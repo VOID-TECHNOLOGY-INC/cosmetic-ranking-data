@@ -11,6 +11,7 @@
         .product-header { padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid #ffb6c1; }
         .product-info { display: flex; align-items: center; }
         .product-rank { font-size: 1.8em; font-weight: bold; color: #d63384; margin-right: 15px; min-width: 30px; text-align: center; background: linear-gradient(135deg, #ffc0cb, #ffb6c1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 1px 2px rgba(214, 51, 132, 0.2); }
+        .product-thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 10px; border: 1px solid #f1f3f5; background: #fff; margin-right: 12px; }
 
         .product-title { font-size: 1.2em; font-weight: 600; color: #8b4159; }
         .product-brand { color: #a0677a; font-size: 0.9em; margin-top: 4px; }
@@ -25,6 +26,14 @@
         .ingredient-explanation { font-size: 0.9em; color: #b87890; margin-top: 5px; }
         .loading, .error { text-align: center; padding: 50px; font-size: 1.2em; color: #6c757d; }
         .last-updated { text-align: center; font-size: 0.8em; color: #adb5bd; margin-bottom: 20px; }
+
+        /* 購入リンク */
+        .purchase-title { font-weight: 600; margin: 18px 0 10px; color: #d63384; }
+        .purchase-links { list-style: none; padding-left: 0; margin: 0 0 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .purchase-links li { background: #f8f9fa; border: 1px solid #f1f3f5; border-radius: 8px; padding: 8px 10px; }
+        .purchase-links a { color: #8b4159; text-decoration: none; font-weight: 600; }
+        .purchase-links a:hover { text-decoration: underline; }
+        .purchase-meta { color: #6c757d; font-size: 0.85em; margin-top: 4px; }
 
         .product-name-clickable { cursor: pointer; transition: color 0.2s ease; }
         .product-name-clickable:hover { color: #d63384; text-decoration: underline; }
@@ -270,6 +279,7 @@
                     <div class="product-header" onclick="toggleDetails('${product.id}')">
                         <div class="product-info">
                             <div class="product-rank">${product.ranking}</div>
+                            ${product.imageUrl ? `<img src="${product.imageUrl}" alt="${product.name.chinese}" class="product-thumb"/>` : ''}
                             <div>
                                 <div class="product-title">
                                     <span class="product-name-clickable" onclick="searchOnBaidu('${product.brand.chinese}', '${product.name.chinese}', event)" title="点击在百度搜索该产品">
@@ -305,6 +315,7 @@
                                 </div>
                             `).join('') : '无成分信息'}
                         </div>
+                        
                     </div>
                 </div>
             `).join('');
