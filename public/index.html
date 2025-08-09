@@ -364,9 +364,9 @@
                                 ${product.priceRange ? `<div style="font-size: 0.8em; color:#6c757d; margin-top:4px;">价格范围: ¥${product.priceRange.min.toLocaleString()} - ¥${product.priceRange.max.toLocaleString()}</div>` : ''}
                             </div>
                         </div>
-                        <div class="product-price">
-                            <div>¥ ${product.price.jpy.toLocaleString()}</div>
-                            <div style="font-size: 0.8em; color: #6c757d;">(${Math.round(product.price.cny)}元)</div>
+                            <div class="product-price">
+                            <div>¥ ${(Number(product.price?.jpy ?? 0) || 0).toLocaleString()}</div>
+                            <div style="font-size: 0.8em; color: #6c757d;">(${Math.round(Number(product.price?.cny ?? 0))}元)</div>
                         </div>
                     </div>
                     <div class="product-toggle-section" onclick="toggleDetails('${product.id}')">

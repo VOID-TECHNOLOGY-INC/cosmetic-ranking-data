@@ -36,6 +36,15 @@ class DatabaseUpdater {
 
         console.log(`${logPrefix} 🔍 商品処理中: ${brandName} - ${productName}`);
         
+        // 正規化キーを先に付与（画像命名・重複統合の基準）
+        const normalize = (v: string) =>
+          v
+            .normalize('NFKC')
+            .toLowerCase()
+            .replace(/\s+/g, '')
+            .replace(/[‐‑‒–—―ー・._\-\(\)\[\]【】{}（）\u3000]/g, '');
+        product.normalizedKey = `${normalize(brandName)}:${normalize(productName)}`;
+
         // 成分情報を取得
         const ingResult = await this.ingredientFetcher.fetchIngredients(productName, brandName);
         product.ingredients = ingResult.ingredients;
@@ -69,11 +78,11 @@ class DatabaseUpdater {
         // 购买渠道は現状スキップ
         product.purchaseLinks = [];
 
-        // 画像生成（存在しない場合のみ生成）
+        // 画像生成（存在しない場合のみ生成）: normalizedKeyを使用
         try {
-          const url = await this.imageGenerator.ensureProductImage(product as unknown as CosmeticProduct);
+          const url = await this.imageGenerator.ensureProductImage(product);
           if (url) {
-            (product as any).imageUrl = url;
+            product.imageUrl = url;
             console.log(`  ${logPrefix} 🖼️ 画像セット: ${url}`);
           }
         } catch (e) {
@@ -95,18 +104,74 @@ class DatabaseUpdater {
             console.error(`  ${logPrefix} ❌ 翻訳エラー: ${productName}`);
           }
         }
-        // 正規化キーの付与（ブランド+商品名の正規化）
-        const normalize = (v: string) => v.toLowerCase().replace(/\s+/g, '').replace(/[\-ー・_]/g, '');
-        (product as any).normalizedKey = `${normalize(brandName)}:${normalize(productName)}`;
-
         // 仮の価格レンジ（単一価格から生成）
-        if (product.price?.jpy) {
+        if (typeof product.price?.jpy === 'number' && Number.isFinite(product.price.jpy)) {
           const p = product.price.jpy;
-          (product as any).priceRange = { min: Math.round(p * 0.9), median: p, max: Math.round(p * 1.1) };
+          product.priceRange = { min: Math.round(p * 0.9), median: p, max: Math.round(p * 1.1) };
         }
 
         return product;
       }));
+
+      // 3. 正規化キーで重複を統合
+      const mergedByKey = new Map<string, CosmeticProduct>();
+      for (const p of updatedProducts) {
+        const key = p.normalizedKey || p.id;
+        if (!mergedByKey.has(key)) {
+          mergedByKey.set(key, p);
+          continue;
+        }
+        const prev = mergedByKey.get(key)!;
+        // ランキングは小さい方を優先
+        prev.ranking = Math.min(prev.ranking, p.ranking);
+        // 価格は安い方を優先
+        if (typeof p.price?.jpy === 'number' && (!prev.price?.jpy || p.price.jpy < prev.price.jpy)) {
+          prev.price = p.price;
+        }
+        // 価格レンジ統合
+        const pr = prev.priceRange;
+        const cr = p.priceRange;
+        const minCandidates = [pr?.min, cr?.min, prev.price?.jpy, p.price?.jpy].filter(
+          (n): n is number => typeof n === 'number' && Number.isFinite(n)
+        );
+        if (minCandidates.length) {
+          const maxCandidates = [pr?.max, cr?.max, prev.price?.jpy, p.price?.jpy].filter(
+            (n): n is number => typeof n === 'number' && Number.isFinite(n)
+          );
+          const medianCandidates = [pr?.median ?? prev.price?.jpy, cr?.median ?? p.price?.jpy].filter(
+            (n): n is number => typeof n === 'number' && Number.isFinite(n)
+          );
+          prev.priceRange = {
+            min: Math.min(...minCandidates),
+            median: medianCandidates.length
+              ? Math.round(medianCandidates.reduce((a, b) => a + b, 0) / medianCandidates.length)
+              : Math.min(...minCandidates),
+            max: maxCandidates.length ? Math.max(...maxCandidates) : Math.min(...minCandidates)
+          };
+        }
+        // 画像URLは既存優先、無ければ追加
+        if (!prev.imageUrl && p.imageUrl) prev.imageUrl = p.imageUrl;
+        // 成分はINCIでマージ
+        const inciSet = new Set<string>((prev.ingredients || []).map(i => i.inci));
+        for (const ing of p.ingredients || []) {
+          if (!inciSet.has(ing.inci)) {
+            prev.ingredients = prev.ingredients || [];
+            prev.ingredients.push(ing);
+            inciSet.add(ing.inci);
+          }
+        }
+        // 出典はURLでユニーク化
+        const urlSet = new Set<string>((prev.sources || []).map(s => s.url));
+        for (const s of p.sources || []) {
+          if (!urlSet.has(s.url)) {
+            prev.sources = prev.sources || [];
+            prev.sources.push(s);
+            urlSet.add(s.url);
+          }
+        }
+        mergedByKey.set(key, prev);
+      }
+      const mergedProducts = Array.from(mergedByKey.values()).sort((a, b) => a.ranking - b.ranking);
 
       // 4. データベース（JSONファイル）に保存
       console.log('\n💾 ステップ4: データベースに保存中...');
@@ -115,7 +180,7 @@ class DatabaseUpdater {
         exchangeRate: {
             jpy_to_cny: exchangeRate
         },
-        products: updatedProducts,
+        products: mergedProducts,
       }, null, 2));
 
       console.log(`\n🎉 データベース更新完了！ ${updatedProducts.length}件の商品を ${DB_PATH} に保存しました。`);

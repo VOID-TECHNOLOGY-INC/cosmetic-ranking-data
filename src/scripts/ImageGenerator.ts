@@ -28,12 +28,12 @@ export class ImageGenerator {
 
   async ensureProductImage(product: CosmeticProduct): Promise<string | undefined> {
     try {
-      const safeKey = ((product as any).normalizedKey || product.id)
+      const baseKey = (product.normalizedKey || product.id)
         .toString()
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '_')
         .replace(/^_+|_+$/g, '');
-      const fileName = `${safeKey}.png`;
+      const fileName = `${baseKey || product.id}.png`;
       const filePath = path.join(this.outputDir, fileName);
       const publicUrl = `/images/${fileName}`;
 
