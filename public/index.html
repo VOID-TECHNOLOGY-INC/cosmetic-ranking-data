@@ -137,6 +137,28 @@
 <body>
     <h1>🌸 日本化妆品人气排行榜</h1>
     <div class="last-updated" id="last-updated"></div>
+    <div id="controls" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin: 10px 0 16px;">
+        <select id="filter-category" style="padding:6px 10px;">
+            <option value="">全部分类</option>
+            <option value="skincare">护肤</option>
+            <option value="makeup">彩妆</option>
+            <option value="haircare">美发</option>
+            <option value="fragrance">香氛</option>
+        </select>
+        <select id="filter-brand" style="padding:6px 10px; min-width:180px;"><option value="">全部品牌</option></select>
+        <select id="sort-by" style="padding:6px 10px;">
+            <option value="ranking-asc">排序: 排名(升序)</option>
+            <option value="price-asc">排序: 价格(升序)</option>
+            <option value="price-desc">排序: 价格(降序)</option>
+        </select>
+        <div style="margin-left:auto; display:flex; gap:8px; align-items:center;">
+            <label style="font-size:0.9em; color:#6c757d;">语言</label>
+            <select id="lang-toggle" style="padding:6px 10px;">
+                <option value="zh" selected>中文</option>
+                <option value="ja">日本語</option>
+            </select>
+        </div>
+    </div>
     
     <!-- ランキング説明セクション -->
     <div class="ranking-methodology">
@@ -220,8 +242,21 @@
         <div class="loading">正在加载最新排名...</div>
     </div>
 
+    <!-- 信息来源モーダル -->
+    <div id="sources-modal" style="position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); z-index:9999;" onclick="this.style.display='none'">
+        <div style="background:#fff; border-radius:12px; width:min(700px, 90vw); max-height:80vh; overflow:auto; padding:16px 18px; box-shadow:0 10px 30px rgba(0,0,0,0.2);" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="font-weight:700; color:#8b4159;">信息来源</div>
+                <button style="border:none; background:#f1f3f5; padding:6px 10px; border-radius:8px; cursor:pointer;" onclick="document.getElementById('sources-modal').style.display='none'">关闭</button>
+            </div>
+            <div id="sources-content"></div>
+        </div>
+    </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', fetchRanking);
+        let ALL_PRODUCTS = [];
+        let CURRENT_LANG = 'zh';
 
         async function fetchRanking() {
             const listDiv = document.getElementById('ranking-list');
@@ -230,6 +265,7 @@
                 const response = await fetch('/api/cosmetics/ranking');
                 const data = await response.json();
                 if (data.success) {
+                    ALL_PRODUCTS = data.data || [];
                     // 日付表示を改善
                     const lastUpdated = data.lastUpdated;
                     if (lastUpdated) {
@@ -260,7 +296,8 @@
                     } else {
                         updatedDiv.textContent = '最后更新: 数据获取中...';
                     }
-                    renderRanking(data.data, listDiv);
+                    initControls(ALL_PRODUCTS);
+                    renderRanking(ALL_PRODUCTS, listDiv);
                 } else {
                     listDiv.innerHTML = `<div class="error">加载失败: ${data.error}</div>`;
                 }
@@ -269,33 +306,67 @@
             }
         }
 
+        function initControls(products) {
+            const brandSel = document.getElementById('filter-brand');
+            const brands = Array.from(new Set(products.map(p => p.brand?.japanese).filter(Boolean))).sort();
+            brandSel.innerHTML = '<option value="">全部品牌</option>' + brands.map(b=>`<option value="${b}">${b}</option>`).join('');
+            document.getElementById('filter-category').addEventListener('change', ()=>renderRanking(ALL_PRODUCTS, document.getElementById('ranking-list')));
+            brandSel.addEventListener('change', ()=>renderRanking(ALL_PRODUCTS, document.getElementById('ranking-list')));
+            document.getElementById('sort-by').addEventListener('change', ()=>renderRanking(ALL_PRODUCTS, document.getElementById('ranking-list')));
+            const langSel = document.getElementById('lang-toggle');
+            if (langSel) langSel.addEventListener('change', (e)=>{ CURRENT_LANG = e.target.value; renderRanking(ALL_PRODUCTS, document.getElementById('ranking-list')); });
+        }
+
+        function applyFilters(products) {
+            const catEl = document.getElementById('filter-category');
+            const brandEl = document.getElementById('filter-brand');
+            const sortEl = document.getElementById('sort-by');
+            const cat = catEl ? catEl.value : '';
+            const brand = brandEl ? brandEl.value : '';
+            const sort = sortEl ? sortEl.value : 'ranking-asc';
+            let arr = [...products];
+            if (cat) arr = arr.filter(p => p.category === cat);
+            if (brand) arr = arr.filter(p => p.brand && p.brand.japanese === brand);
+            if (sort === 'ranking-asc') arr.sort((a,b)=>a.ranking-b.ranking);
+            if (sort === 'price-asc') arr.sort((a,b)=> (a.price?.jpy||0) - (b.price?.jpy||0));
+            if (sort === 'price-desc') arr.sort((a,b)=> (b.price?.jpy||0) - (a.price?.jpy||0));
+            return arr;
+        }
+
+        function pickText(obj) {
+            if (!obj) return '';
+            return CURRENT_LANG === 'zh' ? (obj.chinese || obj.japanese || '') : (obj.japanese || obj.chinese || '');
+        }
+
         function renderRanking(products, container) {
             if (products.length === 0) {
                 container.innerHTML = `<div class="error">暂无排名数据。</div>`;
                 return;
             }
-            container.innerHTML = products.map(product => `
+            const filtered = applyFilters(products);
+            container.innerHTML = filtered.map(product => `
                 <div class="product-card" id="product-${product.id}">
                     <div class="product-header" onclick="toggleDetails('${product.id}')">
                         <div class="product-info">
                             <div class="product-rank">${product.ranking}</div>
-                            ${product.imageUrl ? `<img src="${product.imageUrl}" alt="${product.name.chinese}" class="product-thumb"/>` : ''}
+                            ${product.imageUrl ? `<img src="${product.imageUrl}" alt="${pickText(product.name)}" class="product-thumb" loading="lazy"/>` : ''}
                             <div>
-                                <div class="product-title">
-                                    <span class="product-name-clickable" onclick="searchOnBaidu('${product.brand.chinese}', '${product.name.chinese}', event)" title="点击在百度搜索该产品">
-                                        ${product.name.chinese} <span class="baidu-icon">百</span>
+                                 <div class="product-title">
+                                     <span class="product-name-clickable" onclick="searchOnBaidu('${pickText(product.brand)}', '${pickText(product.name)}', event)" title="点击在百度搜索该产品">
+                                        ${pickText(product.name)} <span class="baidu-icon">百</span>
                                     </span>
                                     <br/>
                                     <span style="font-size: 0.7em; font-weight: 400; color: #555;">
-                                        ${product.name.japanese}
+                                        ${CURRENT_LANG==='zh' ? product.name.japanese : product.name.chinese}
                                     </span>
                                 </div>
-                                <div class="product-brand">${product.brand.chinese}<br/><span style="font-size: 0.9em; font-weight: 400;">${product.brand.japanese}</span></div>
+                                <div class="product-brand">${pickText(product.brand)}<br/><span style="font-size: 0.9em; font-weight: 400;">${CURRENT_LANG==='zh' ? product.brand.japanese : product.brand.chinese}</span></div>
+                                ${product.priceRange ? `<div style="font-size: 0.8em; color:#6c757d; margin-top:4px;">价格范围: ¥${product.priceRange.min.toLocaleString()} - ¥${product.priceRange.max.toLocaleString()}</div>` : ''}
                             </div>
                         </div>
-                        <div class="product-price">
-                            <div>¥ ${product.price.jpy.toLocaleString()}</div>
-                            <div style="font-size: 0.8em; color: #6c757d;">(${Math.round(product.price.cny)}元)</div>
+                            <div class="product-price">
+                            <div>¥ ${(Number(product.price?.jpy ?? 0) || 0).toLocaleString()}</div>
+                            <div style="font-size: 0.8em; color: #6c757d;">(${Math.round(Number(product.price?.cny ?? 0))}元)</div>
                         </div>
                     </div>
                     <div class="product-toggle-section" onclick="toggleDetails('${product.id}')">

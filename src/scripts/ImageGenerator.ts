@@ -28,8 +28,14 @@ export class ImageGenerator {
 
   async ensureProductImage(product: CosmeticProduct): Promise<string | undefined> {
     try {
-      const filePath = path.join(this.outputDir, `${product.id}.png`);
-      const publicUrl = `/images/${product.id}.png`;
+      const baseKey = (product.normalizedKey || product.id)
+        .toString()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+      const fileName = `${baseKey || product.id}.png`;
+      const filePath = path.join(this.outputDir, fileName);
+      const publicUrl = `/images/${fileName}`;
 
       if (fs.existsSync(filePath)) {
         return publicUrl;

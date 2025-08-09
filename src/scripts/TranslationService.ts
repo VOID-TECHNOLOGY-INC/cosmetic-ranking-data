@@ -24,7 +24,7 @@ export class TranslationService {
       const response = await axios.post('https://api.openai.com/v1/chat/completions', {
         model: 'gpt-4o-mini',
         messages: [
-          { role: 'system', content: 'あなたは化粧品成分の専門家で、中国語翻訳も得意です。' },
+          { role: 'system', content: '你是化妆品成分领域的专家，同时精通中日互译。请严格使用简体中文输出，不要包含任何除JSON以外的文字。' },
           { role: 'user', content: prompt }
         ],
         max_tokens: 2000,

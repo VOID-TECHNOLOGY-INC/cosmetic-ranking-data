@@ -1,5 +1,6 @@
 export interface CosmeticProduct {
   id: string;
+  normalizedKey?: string;
   name: {
     japanese: string;
     chinese: string;
@@ -21,6 +22,7 @@ export interface CosmeticProduct {
   chineseDescription?: string;
   purchaseLinks?: PurchaseLink[];
   sources?: SourceInfo[];
+  priceRange?: PriceRange;
 }
 
 export interface SourceInfo {
@@ -28,6 +30,8 @@ export interface SourceInfo {
   url: string;
   date?: string;
   type: 'ranking' | 'ingredients' | 'purchase';
+  sourceType?: 'official' | 'media' | 'user' | 'retail' | 'other';
+  confidence?: number; // 0.0 - 1.0
 }
 
 export interface Ingredient {
@@ -85,4 +89,10 @@ export interface PurchaseLink {
   url: string;
   price?: string; // 表示金額など（任意）
   availability?: string; // 在庫状況など（任意）
+}
+
+export interface PriceRange {
+  min: number;
+  median: number;
+  max: number;
 }

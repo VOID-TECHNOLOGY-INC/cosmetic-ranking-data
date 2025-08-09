@@ -8,16 +8,17 @@ class IngredientFetcher {
     }
     async fetchIngredients(productName, brand) {
         console.log(`  > Perplexityに '${brand} - ${productName}' の成分を問い合わせ中...`);
-        const prompt = `日本の化粧品「${brand} - ${productName}」の主な有効成分を5つまで、以下のJSON形式で返してください。
-- 成分名(name)は日本語でお願いします。
-- 国際的な成分名(inci)も記載してください。
-- 成分の役割(function)は日本語で「保湿剤」「美白有効成分」のように記載してください。
-- 追加のテキストは不要です。必ず以下の形式で出力してください：
+        const prompt = `请仅以JSON数组返回日本化妆品「${brand} - ${productName}」的主要有效成分（最多5个）：
+要求：
+- name 使用中文
+- inci 使用国际通用INCI名称
+- function 使用中文（例如：保湿、美白有效成分、抗氧化、舒缓等）
+严格只输出以下JSON格式：
 [
   {
     "name": "成分名",
     "inci": "INCI Name",
-    "function": "成分の役割"
+    "function": "成分的角色"
   }
 ]`;
         try {
