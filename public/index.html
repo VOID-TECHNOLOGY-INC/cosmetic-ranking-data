@@ -242,6 +242,17 @@
         <div class="loading">正在加载最新排名...</div>
     </div>
 
+    <!-- 信息来源モーダル -->
+    <div id="sources-modal" style="position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); z-index:9999;" onclick="this.style.display='none'">
+        <div style="background:#fff; border-radius:12px; width:min(700px, 90vw); max-height:80vh; overflow:auto; padding:16px 18px; box-shadow:0 10px 30px rgba(0,0,0,0.2);" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="font-weight:700; color:#8b4159;">信息来源</div>
+                <button style="border:none; background:#f1f3f5; padding:6px 10px; border-radius:8px; cursor:pointer;" onclick="document.getElementById('sources-modal').style.display='none'">关闭</button>
+            </div>
+            <div id="sources-content"></div>
+        </div>
+    </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', fetchRanking);
         let ALL_PRODUCTS = [];
@@ -322,6 +333,11 @@
             return arr;
         }
 
+        function pickText(obj) {
+            if (!obj) return '';
+            return CURRENT_LANG === 'zh' ? (obj.chinese || obj.japanese || '') : (obj.japanese || obj.chinese || '');
+        }
+
         function renderRanking(products, container) {
             if (products.length === 0) {
                 container.innerHTML = `<div class="error">暂无排名数据。</div>`;
@@ -333,18 +349,18 @@
                     <div class="product-header" onclick="toggleDetails('${product.id}')">
                         <div class="product-info">
                             <div class="product-rank">${product.ranking}</div>
-                            ${product.imageUrl ? `<img src="${product.imageUrl}" alt="${product.name.chinese}" class="product-thumb" loading="lazy"/>` : ''}
+                            ${product.imageUrl ? `<img src="${product.imageUrl}" alt="${pickText(product.name)}" class="product-thumb" loading="lazy"/>` : ''}
                             <div>
                                  <div class="product-title">
-                                    <span class="product-name-clickable" onclick="searchOnBaidu('${product.brand.chinese}', '${product.name.chinese}', event)" title="点击在百度搜索该产品">
-                                        ${product.name.chinese} <span class="baidu-icon">百</span>
+                                     <span class="product-name-clickable" onclick="searchOnBaidu('${pickText(product.brand)}', '${pickText(product.name)}', event)" title="点击在百度搜索该产品">
+                                        ${pickText(product.name)} <span class="baidu-icon">百</span>
                                     </span>
                                     <br/>
                                     <span style="font-size: 0.7em; font-weight: 400; color: #555;">
-                                        ${product.name.japanese}
+                                        ${CURRENT_LANG==='zh' ? product.name.japanese : product.name.chinese}
                                     </span>
                                 </div>
-                                <div class="product-brand">${product.brand.chinese}<br/><span style="font-size: 0.9em; font-weight: 400;">${product.brand.japanese}</span></div>
+                                <div class="product-brand">${pickText(product.brand)}<br/><span style="font-size: 0.9em; font-weight: 400;">${CURRENT_LANG==='zh' ? product.brand.japanese : product.brand.chinese}</span></div>
                                 ${product.priceRange ? `<div style="font-size: 0.8em; color:#6c757d; margin-top:4px;">价格范围: ¥${product.priceRange.min.toLocaleString()} - ¥${product.priceRange.max.toLocaleString()}</div>` : ''}
                             </div>
                         </div>
