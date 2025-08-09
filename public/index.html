@@ -137,6 +137,28 @@
 <body>
     <h1>🌸 日本化妆品人气排行榜</h1>
     <div class="last-updated" id="last-updated"></div>
+    <div id="controls" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin: 10px 0 16px;">
+        <select id="filter-category" style="padding:6px 10px;">
+            <option value="">全部分类</option>
+            <option value="skincare">护肤</option>
+            <option value="makeup">彩妆</option>
+            <option value="haircare">美发</option>
+            <option value="fragrance">香氛</option>
+        </select>
+        <select id="filter-brand" style="padding:6px 10px; min-width:180px;"><option value="">全部品牌</option></select>
+        <select id="sort-by" style="padding:6px 10px;">
+            <option value="ranking-asc">排序: 排名(升序)</option>
+            <option value="price-asc">排序: 价格(升序)</option>
+            <option value="price-desc">排序: 价格(降序)</option>
+        </select>
+        <div style="margin-left:auto; display:flex; gap:8px; align-items:center;">
+            <label style="font-size:0.9em; color:#6c757d;">语言</label>
+            <select id="lang-toggle" style="padding:6px 10px;">
+                <option value="zh" selected>中文</option>
+                <option value="ja">日本語</option>
+            </select>
+        </div>
+    </div>
     
     <!-- ランキング説明セクション -->
     <div class="ranking-methodology">
@@ -222,6 +244,8 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', fetchRanking);
+        let ALL_PRODUCTS = [];
+        let CURRENT_LANG = 'zh';
 
         async function fetchRanking() {
             const listDiv = document.getElementById('ranking-list');
@@ -230,6 +254,7 @@
                 const response = await fetch('/api/cosmetics/ranking');
                 const data = await response.json();
                 if (data.success) {
+                    ALL_PRODUCTS = data.data || [];
                     // 日付表示を改善
                     const lastUpdated = data.lastUpdated;
                     if (lastUpdated) {
@@ -260,7 +285,8 @@
                     } else {
                         updatedDiv.textContent = '最后更新: 数据获取中...';
                     }
-                    renderRanking(data.data, listDiv);
+                    initControls(ALL_PRODUCTS);
+                    renderRanking(ALL_PRODUCTS, listDiv);
                 } else {
                     listDiv.innerHTML = `<div class="error">加载失败: ${data.error}</div>`;
                 }
@@ -269,12 +295,40 @@
             }
         }
 
+        function initControls(products) {
+            const brandSel = document.getElementById('filter-brand');
+            const brands = Array.from(new Set(products.map(p => p.brand?.japanese).filter(Boolean))).sort();
+            brandSel.innerHTML = '<option value="">全部品牌</option>' + brands.map(b=>`<option value="${b}">${b}</option>`).join('');
+            document.getElementById('filter-category').addEventListener('change', ()=>renderRanking(ALL_PRODUCTS, document.getElementById('ranking-list')));
+            brandSel.addEventListener('change', ()=>renderRanking(ALL_PRODUCTS, document.getElementById('ranking-list')));
+            document.getElementById('sort-by').addEventListener('change', ()=>renderRanking(ALL_PRODUCTS, document.getElementById('ranking-list')));
+            const langSel = document.getElementById('lang-toggle');
+            if (langSel) langSel.addEventListener('change', (e)=>{ CURRENT_LANG = e.target.value; renderRanking(ALL_PRODUCTS, document.getElementById('ranking-list')); });
+        }
+
+        function applyFilters(products) {
+            const catEl = document.getElementById('filter-category');
+            const brandEl = document.getElementById('filter-brand');
+            const sortEl = document.getElementById('sort-by');
+            const cat = catEl ? catEl.value : '';
+            const brand = brandEl ? brandEl.value : '';
+            const sort = sortEl ? sortEl.value : 'ranking-asc';
+            let arr = [...products];
+            if (cat) arr = arr.filter(p => p.category === cat);
+            if (brand) arr = arr.filter(p => p.brand && p.brand.japanese === brand);
+            if (sort === 'ranking-asc') arr.sort((a,b)=>a.ranking-b.ranking);
+            if (sort === 'price-asc') arr.sort((a,b)=> (a.price?.jpy||0) - (b.price?.jpy||0));
+            if (sort === 'price-desc') arr.sort((a,b)=> (b.price?.jpy||0) - (a.price?.jpy||0));
+            return arr;
+        }
+
         function renderRanking(products, container) {
             if (products.length === 0) {
                 container.innerHTML = `<div class="error">暂无排名数据。</div>`;
                 return;
             }
-            container.innerHTML = products.map(product => `
+            const filtered = applyFilters(products);
+            container.innerHTML = filtered.map(product => `
                 <div class="product-card" id="product-${product.id}">
                     <div class="product-header" onclick="toggleDetails('${product.id}')">
                         <div class="product-info">
