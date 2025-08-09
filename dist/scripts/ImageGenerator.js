@@ -7,6 +7,7 @@ exports.ImageGenerator = void 0;
 const fs_1 = __importDefault(require("fs"));
 const path_1 = __importDefault(require("path"));
 const openai_1 = __importDefault(require("openai"));
+const crypto_1 = __importDefault(require("crypto"));
 class ImageGenerator {
     constructor() {
         const apiKey = process.env.OPENAI_API_KEY;
@@ -27,12 +28,9 @@ class ImageGenerator {
     }
     async ensureProductImage(product) {
         try {
-            const safeKey = (product.normalizedKey || product.id)
-                .toString()
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, '_')
-                .replace(/^_+|_+$/g, '');
-            const fileName = `${safeKey}.png`;
+            const keySrc = String(product.normalizedKey || product.id);
+            const hash = crypto_1.default.createHash('sha1').update(keySrc).digest('hex').slice(0, 12);
+            const fileName = `${hash}.png`;
             const filePath = path_1.default.join(this.outputDir, fileName);
             const publicUrl = `/images/${fileName}`;
             if (fs_1.default.existsSync(filePath)) {

@@ -361,7 +361,7 @@
                                     </span>
                                 </div>
                                 <div class="product-brand">${pickText(product.brand)}<br/><span style="font-size: 0.9em; font-weight: 400;">${CURRENT_LANG==='zh' ? product.brand.japanese : product.brand.chinese}</span></div>
-                                ${product.priceRange ? `<div style="font-size: 0.8em; color:#6c757d; margin-top:4px;">价格范围: ¥${product.priceRange.min.toLocaleString()} - ¥${product.priceRange.max.toLocaleString()}</div>` : ''}
+                                ${product.priceRange ? `<div style="font-size: 0.8em; color:#6c757d; margin-top:4px;">${CURRENT_LANG==='zh'?'价格范围(估算)':'価格範囲(推定)'}: ¥${product.priceRange.min.toLocaleString()} - ¥${product.priceRange.max.toLocaleString()}</div>` : ''}
                             </div>
                         </div>
                             <div class="product-price">
@@ -386,7 +386,9 @@
                                 </div>
                             `).join('') : '无成分信息'}
                         </div>
-                        
+                        ${ (Array.isArray(product.sources) && product.sources.length>0)
+                            ? `<div style="margin-top:10px;"><button onclick="openSources('${product.id}'); event.stopPropagation();" style="border:none; background:#f1f3f5; padding:8px 12px; border-radius:8px; cursor:pointer;">${CURRENT_LANG==='zh'?'信息来源':'情報源'}</button></div>`
+                            : '' }
                     </div>
                 </div>
             `).join('');
@@ -439,6 +441,21 @@
                 content.classList.add('open');
                 arrow.textContent = '▲';
             }
+        }
+
+        function openSources(productId) {
+            const product = (ALL_PRODUCTS || []).find(p => p.id === productId);
+            if (!product || !Array.isArray(product.sources) || product.sources.length === 0) return;
+            const content = document.getElementById('sources-content');
+            content.innerHTML = product.sources.map((s, i) => `
+                <div style="padding:10px 8px; border-bottom:1px solid #f1f3f5;">
+                    <div style="font-weight:600; color:#8b4159;">[${i+1}] ${s.title || (CURRENT_LANG==='zh'?'来源不明':'情報不明')}</div>
+                    <div style="font-size:0.9em; color:#6c757d;">${s.type || ''} ${s.sourceType ? `/ ${s.sourceType}` : ''} ${s.confidence ? `/ ${s.confidence}` : ''}</div>
+                    ${s.url ? `<div><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.url}</a></div>` : ''}
+                    ${s.date ? `<div style=\"font-size:0.85em; color:#adb5bd;\">${s.date}</div>` : ''}
+                </div>
+            `).join('');
+            document.getElementById('sources-modal').style.display = 'flex';
         }
 
 
