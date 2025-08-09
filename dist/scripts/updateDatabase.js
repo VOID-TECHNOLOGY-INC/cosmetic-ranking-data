@@ -47,27 +47,22 @@ class DatabaseUpdater {
                             title: source.title || '出典不明',
                             url: source.url || '',
                             date: source.date || '',
-                            type: 'ranking'
+                            type: 'ranking',
+                            sourceType: (source.url || '').includes('cosme.net') || (source.url || '').includes('istyle.co.jp') ? 'official' : 'media',
+                            confidence: 0.8
                         });
                     });
                 }
                 // 成分情報の出典を追加
                 if (ingResult.sources && ingResult.sources.length > 0) {
-                    ingResult.sources.forEach((s) => product.sources.push(s));
+                    ingResult.sources.forEach((s) => product.sources.push({
+                        ...s,
+                        sourceType: (s.url || '').includes('brand') || (s.url || '').includes('official') ? 'official' : 'media',
+                        confidence: 0.7
+                    }));
                 }
-                // 購入先リンクの取得
-                try {
-                    const { links, sources: purchaseSources } = await this.whereToBuyFetcher.fetchPurchaseLinks(brandName, productName);
-                    if (links.length > 0) {
-                        product.purchaseLinks = links;
-                        // 出典として購入先情報の出典も追加
-                        (purchaseSources || []).forEach((s) => product.sources.push(s));
-                        console.log(`  ${logPrefix} 🛒 購入先リンク追加: ${links.length}件`);
-                    }
-                }
-                catch (e) {
-                    console.log(`  ${logPrefix} ⚠️ 購入先リンク取得に失敗`);
-                }
+                // 购买渠道は現状スキップ
+                product.purchaseLinks = [];
                 // 画像生成（存在しない場合のみ生成）
                 try {
                     const url = await this.imageGenerator.ensureProductImage(product);
@@ -94,6 +89,14 @@ class DatabaseUpdater {
                     catch (translationError) {
                         console.error(`  ${logPrefix} ❌ 翻訳エラー: ${productName}`);
                     }
+                }
+                // 正規化キーの付与（ブランド+商品名の正規化）
+                const normalize = (v) => v.toLowerCase().replace(/\s+/g, '').replace(/[\-ー・_]/g, '');
+                product.normalizedKey = `${normalize(brandName)}:${normalize(productName)}`;
+                // 仮の価格レンジ（単一価格から生成）
+                if (product.price?.jpy) {
+                    const p = product.price.jpy;
+                    product.priceRange = { min: Math.round(p * 0.9), median: p, max: Math.round(p * 1.1) };
                 }
                 return product;
             }));

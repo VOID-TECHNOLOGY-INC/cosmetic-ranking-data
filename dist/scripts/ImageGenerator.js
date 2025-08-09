@@ -27,8 +27,14 @@ class ImageGenerator {
     }
     async ensureProductImage(product) {
         try {
-            const filePath = path_1.default.join(this.outputDir, `${product.id}.png`);
-            const publicUrl = `/images/${product.id}.png`;
+            const safeKey = (product.normalizedKey || product.id)
+                .toString()
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '_')
+                .replace(/^_+|_+$/g, '');
+            const fileName = `${safeKey}.png`;
+            const filePath = path_1.default.join(this.outputDir, fileName);
+            const publicUrl = `/images/${fileName}`;
             if (fs_1.default.existsSync(filePath)) {
                 return publicUrl;
             }

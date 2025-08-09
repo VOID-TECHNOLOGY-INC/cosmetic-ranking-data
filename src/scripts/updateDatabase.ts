@@ -8,7 +8,7 @@ import { IngredientFetcher } from './IngredientFetcher';
 import { WhereToBuyFetcher } from './WhereToBuyFetcher';
 import { Translator } from './Translator';
 import { ImageGenerator } from './ImageGenerator';
-import { CosmeticProduct, Ingredient } from '../types/Cosmetics';
+import { CosmeticProduct, Ingredient, SourceInfo } from '../types/Cosmetics';
 
 const DB_PATH = path.join(__dirname, '..', 'data', 'cosmetics-db.json');
 
@@ -50,14 +50,20 @@ class DatabaseUpdater {
               title: source.title || '出典不明',
               url: source.url || '',
               date: source.date || '',
-              type: 'ranking'
+              type: 'ranking',
+              sourceType: (source.url || '').includes('cosme.net') || (source.url || '').includes('istyle.co.jp') ? 'official' : 'media',
+              confidence: 0.8
             });
           });
         }
 
         // 成分情報の出典を追加
         if (ingResult.sources && ingResult.sources.length > 0) {
-          ingResult.sources.forEach((s) => product.sources!.push(s));
+          ingResult.sources.forEach((s) => product.sources!.push({
+            ...s,
+            sourceType: (s.url || '').includes('brand') || (s.url || '').includes('official') ? 'official' : 'media',
+            confidence: 0.7
+          } as SourceInfo));
         }
 
         // 购买渠道は現状スキップ
@@ -89,6 +95,16 @@ class DatabaseUpdater {
             console.error(`  ${logPrefix} ❌ 翻訳エラー: ${productName}`);
           }
         }
+        // 正規化キーの付与（ブランド+商品名の正規化）
+        const normalize = (v: string) => v.toLowerCase().replace(/\s+/g, '').replace(/[\-ー・_]/g, '');
+        (product as any).normalizedKey = `${normalize(brandName)}:${normalize(productName)}`;
+
+        // 仮の価格レンジ（単一価格から生成）
+        if (product.price?.jpy) {
+          const p = product.price.jpy;
+          (product as any).priceRange = { min: Math.round(p * 0.9), median: p, max: Math.round(p * 1.1) };
+        }
+
         return product;
       }));
 

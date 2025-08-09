@@ -1,14 +1,14 @@
 {
-  "lastUpdated": "2025-08-09T12:14:45.799Z",
+  "lastUpdated": "2025-08-09T14:13:53.599Z",
   "exchangeRate": {
     "jpy_to_cny": 0.04863
   },
   "products": [
     {
-      "id": "prod_1754741620982_0",
+      "id": "prod_1754748774522_0",
       "name": {
-        "japanese": "スーパーラメラシャンプー&EXモイストトリートメント FOR DAILY DAMAGE",
-        "chinese": "超层状修护洗发水&特润修护护发素 日常修护型"
+        "japanese": "スーパーラメラシャンプー&EXモイストトリートメント",
+        "chinese": "超层状结构洗发水&EX滋润护发素"
       },
       "brand": {
         "japanese": "THE ANSWER",
@@ -16,46 +16,46 @@
       },
       "category": "haircare",
       "price": {
-        "jpy": 3850,
-        "cny": 187.23
+        "jpy": 3960,
+        "cny": 192.57
       },
       "ranking": 1,
-      "description": "首款获综合大奖的高端修护洗护套装[3][2][1]",
+      "description": "日常损伤护理，修护头发更强韧柔顺。",
       "ingredients": [
         {
           "name": "加水分解角蛋白（羊毛）",
           "inci": "Hydrolyzed Keratin",
-          "function": "修护、强化发丝",
+          "function": "修复与强化发丝",
           "chinese": "加水分解角蛋白（羊毛）",
-          "chineseExplanation": "加水分解角蛋白是一种从羊毛中提取的蛋白质，能够深入发丝内部，修复受损的发质，增强发丝的强度和韧性，使头发更加健康有光泽。"
+          "chineseExplanation": "加水分解角蛋白是一种从羊毛中提取的蛋白质，能够深入发丝内部，修复受损的发质，增强发丝的强度和韧性。"
         },
         {
-          "name": "比斯甲氧基丙基酰胺异二十烷",
-          "inci": "Bis-Methoxy Propyl Amido Isodocosane",
-          "function": "护发修复、锁水",
-          "chinese": "比斯甲氧基丙基酰胺异二十烷",
-          "chineseExplanation": "这种成分具有优良的护发效果，能够修复受损的发丝，同时形成保护膜，锁住水分，保持头发的滋润和柔软。"
+          "name": "比スメトキシプロピルアミド异十二烷",
+          "inci": "Bis-Methoxypropylamido Isodocosane",
+          "function": "保湿与屏障修护",
+          "chinese": "比スメトキシプロピルアミド异十二烷",
+          "chineseExplanation": "这种成分具有优异的保湿效果，能够在发丝表面形成保护膜，防止水分流失，保持头发的水润感。"
         },
         {
           "name": "苹果酸",
           "inci": "Malic Acid",
-          "function": "pH调节、促进顺滑、光泽",
+          "function": "调节pH，增强头发顺滑",
           "chinese": "苹果酸",
-          "chineseExplanation": "苹果酸是一种天然的酸性成分，能够调节产品的pH值，使头发更加顺滑，增加光泽感，同时帮助去除头发上的杂质。"
+          "chineseExplanation": "苹果酸能够调节产品的pH值，使其更适合头发的自然状态，同时增加头发的顺滑感，减少毛躁。"
         },
         {
           "name": "羊毛脂肪酸",
-          "inci": "Lanolin Fatty Acids",
-          "function": "修护、滋润",
+          "inci": "Lanolin Acid",
+          "function": "修护及柔顺头发",
           "chinese": "羊毛脂肪酸",
-          "chineseExplanation": "羊毛脂肪酸是一种天然的保湿成分，能够深层滋润头发，修复干燥和受损的发质，使头发更加柔软顺滑。"
+          "chineseExplanation": "羊毛脂肪酸是一种天然的保湿成分，能够有效修复受损的发丝，使头发更加柔顺光滑。"
         },
         {
           "name": "橄榄果油",
           "inci": "Olea Europaea (Olive) Fruit Oil",
-          "function": "保湿、柔顺、抗氧化",
+          "function": "滋养、保湿发丝",
           "chinese": "橄榄果油",
-          "chineseExplanation": "橄榄果油富含抗氧化成分，能够有效保湿，增加头发的柔顺度，同时保护头发免受环境伤害，保持健康光泽。"
+          "chineseExplanation": "橄榄果油富含营养成分，能够深层滋养头发，提供持久的保湿效果，使头发更加健康亮泽。"
         }
       ],
       "sources": [
@@ -63,42 +63,58 @@
           "title": "アットコスメトーキョーベスコス1位〜5位をリーダーズがレポ！",
           "url": "https://www.biteki.com/skin-care/feature/2002973",
           "date": "2025-06-20",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "media",
+          "confidence": 0.8
         },
         {
           "title": "2025年上半期話題のコスメを総括！ 「@cosmeベストコスメ ...",
           "url": "https://www.istyle.co.jp/news/press/2025/06/0611-bc.html",
           "date": "2025-06-11",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "official",
+          "confidence": 0.8
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         }
       ],
       "purchaseLinks": [],
-      "imageUrl": "/images/prod_1754741620982_0.png",
-      "chineseDescription": "这款‘超级层状洗发水&EX滋润护发素’专为日常受损发质设计，含有多种天然成分，能够深层修复、滋润和保护头发，使其更加健康、顺滑和有光泽。"
+      "imageUrl": "/images/prod_1754748774522_0.png",
+      "chineseDescription": "这款超级层状洗发水和EX滋润护发素结合了多种天然成分，旨在修复受损发质，提供深层滋养和保湿，令头发更加顺滑和光泽。",
+      "normalizedKey": "theanswer:スパラメラシャンプ&exモイストトリトメント",
+      "priceRange": {
+        "min": 3564,
+        "median": 3960,
+        "max": 4356
+      }
     },
     {
-      "id": "prod_1754741620983_1",
+      "id": "prod_1754748774522_1",
       "name": {
         "japanese": "ルージュ ココ フラッシュ",
-        "chinese": "炫亮魅力印记唇膏"
+        "chinese": "可可闪亮唇膏"
       },
       "brand": {
         "japanese": "シャネル",
@@ -106,46 +122,46 @@
       },
       "category": "makeup",
       "price": {
-        "jpy": 5170,
-        "cny": 251.42
+        "jpy": 5500,
+        "cny": 267.46
       },
       "ranking": 2,
-      "description": "保湿亮泽，轻盈色彩，一抹上色[5]",
+      "description": "滋润显色，轻盈质地打造闪耀双唇。",
       "ingredients": [
         {
-          "name": "二异硬脂醇苹果酸酯",
-          "inci": "DIISOSTEARYL MALATE",
-          "function": "保湿",
-          "chinese": "二异硬脂醇苹果酸酯",
-          "chineseExplanation": "二异硬脂醇苹果酸酯是一种有效的保湿成分，能够帮助肌肤保持水分，防止干燥。"
-        },
-        {
           "name": "角鲨烷",
-          "inci": "SQUALANE",
+          "inci": "Squalane",
           "function": "保湿",
           "chinese": "角鲨烷",
-          "chineseExplanation": "角鲨烷是一种天然保湿剂，能够深层滋润肌肤，增强肌肤的屏障功能，保持肌肤柔软光滑。"
+          "chineseExplanation": "角鲨烷是一种天然保湿成分，能够有效锁住水分，保持肌肤的水润感，适合各种肌肤类型。"
         },
         {
-          "name": "二聚亚油酸二聚亚麻油酰基二（鲸蜡硬脂醇/异硬脂醇/植物固醇）",
-          "inci": "DIISOSTEARYL DIMER DILINOLEATE",
-          "function": "柔润、保湿",
-          "chinese": "二聚亚油酸二聚亚麻油酰基二（鲸蜡硬脂醇/异硬脂醇/植物固醇）",
-          "chineseExplanation": "这种成分具有良好的柔润性和保湿效果，能够改善肌肤的质感，使其更加光滑和柔软。"
+          "name": "合成蜂蜡",
+          "inci": "Synthetic Wax",
+          "function": "赋形、保湿",
+          "chinese": "合成蜂蜡",
+          "chineseExplanation": "合成蜂蜡用于提升产品的质感和稳定性，同时具有良好的保湿效果，能够使嘴唇保持柔软。"
         },
         {
-          "name": "生育酚乙酸酯",
-          "inci": "TOCOPHERYL ACETATE",
+          "name": "酯化维生素E",
+          "inci": "Tocopheryl Acetate",
           "function": "抗氧化",
-          "chinese": "生育酚乙酸酯",
-          "chineseExplanation": "生育酚乙酸酯是一种强效的抗氧化剂，可以保护肌肤免受自由基的伤害，延缓衰老过程。"
+          "chinese": "酯化维生素E",
+          "chineseExplanation": "酯化维生素E是一种强效的抗氧化剂，能够保护肌肤免受自由基的伤害，延缓衰老过程。"
+        },
+        {
+          "name": "荷荷巴酯",
+          "inci": "Jojoba Esters",
+          "function": "柔润、保湿",
+          "chinese": "荷荷巴酯",
+          "chineseExplanation": "荷荷巴酯具有良好的柔润性和保湿效果，能够使嘴唇保持光滑和滋润，适合干燥肌肤使用。"
         },
         {
           "name": "抗坏血酸棕榈酸酯",
-          "inci": "ASCORBYL PALMITATE",
+          "inci": "Ascorbyl Palmitate",
           "function": "抗氧化",
           "chinese": "抗坏血酸棕榈酸酯",
-          "chineseExplanation": "抗坏血酸棕榈酸酯是一种稳定的维生素C衍生物，具有抗氧化特性，能够提亮肤色，改善肌肤质地。"
+          "chineseExplanation": "抗坏血酸棕榈酸酯是一种稳定的维生素C衍生物，具有抗氧化特性，有助于提亮肤色和改善肌肤质地。"
         }
       ],
       "sources": [
@@ -153,42 +169,58 @@
           "title": "アットコスメトーキョーベスコス1位〜5位をリーダーズがレポ！",
           "url": "https://www.biteki.com/skin-care/feature/2002973",
           "date": "2025-06-20",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "media",
+          "confidence": 0.8
         },
         {
           "title": "2025年上半期話題のコスメを総括！ 「@cosmeベストコスメ ...",
           "url": "https://www.istyle.co.jp/news/press/2025/06/0611-bc.html",
           "date": "2025-06-11",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "official",
+          "confidence": 0.8
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         }
       ],
       "purchaseLinks": [],
-      "imageUrl": "/images/prod_1754741620983_1.png",
-      "chineseDescription": "这款化妆品含有多种保湿和抗氧化成分，能够有效滋润肌肤，保持肌肤的柔软和光滑，同时提供抗衰老效果。"
+      "imageUrl": "/images/prod_1754748774522_1.png",
+      "chineseDescription": "这款「ルージュ ココ フラッシュ」唇膏富含多种保湿和抗氧化成分，能够有效滋润双唇，保持唇部的柔软与光泽，同时提供抗老化保护。",
+      "normalizedKey": "シャネル:ルジュココフラッシュ",
+      "priceRange": {
+        "min": 4950,
+        "median": 5500,
+        "max": 6050
+      }
     },
     {
-      "id": "prod_1754741620983_2",
+      "id": "prod_1754748774522_2",
       "name": {
-        "japanese": "インフィニシェイド シングル アイシャドウ",
-        "chinese": "单色眼影"
+        "japanese": "RMK インフィニシェイド シングル アイシャドウ",
+        "chinese": "单色无界眼影"
       },
       "brand": {
         "japanese": "RMK",
@@ -196,46 +228,46 @@
       },
       "category": "makeup",
       "price": {
-        "jpy": 2420,
-        "cny": 117.68
+        "jpy": 2970,
+        "cny": 144.43
       },
       "ranking": 3,
-      "description": "显色持久，质感细腻，可自由搭配[5]",
+      "description": "多色可选，自然晕染，持久显色。",
       "ingredients": [
         {
           "name": "滑石粉",
           "inci": "TALC",
-          "function": "赋予粉体质地，提升使用肤感",
+          "function": "控油、改善肤感",
           "chinese": "滑石粉",
-          "chineseExplanation": "滑石粉是一种常用的矿物成分，能够提供柔滑的质地，使化妆品在皮肤上更容易涂抹，并提升使用时的舒适感。"
+          "chineseExplanation": "滑石粉是一种天然矿物，能够有效吸附多余的油脂，帮助保持肌肤的清爽感，同时改善产品的触感，使其更加顺滑。"
         },
         {
           "name": "云母",
           "inci": "MICA",
-          "function": "增加闪耀和光泽效果",
+          "function": "赋予光泽与珠光效果",
           "chinese": "云母",
-          "chineseExplanation": "云母是一种天然矿物，能够为化妆品增添光泽和闪耀效果，使妆容更加生动和立体。"
+          "chineseExplanation": "云母是一种天然矿物，能够为化妆品提供独特的光泽感和珠光效果，使眼妆更加立体和迷人。"
         },
         {
           "name": "二甲基硅油",
           "inci": "DIMETHICONE",
-          "function": "改善延展性，使妆容更服帖",
+          "function": "柔滑肌肤、改善延展性",
           "chinese": "二甲基硅油",
-          "chineseExplanation": "二甲基硅油是一种硅基成分，能够改善化妆品的延展性，使其在皮肤上更均匀地涂抹，提升妆容的持久性和服帖感。"
+          "chineseExplanation": "二甲基硅油是一种硅基成分，能够在肌肤表面形成一层保护膜，提供丝滑的触感，同时改善产品的延展性，使其更容易涂抹。"
         },
         {
-          "name": "二异硬脂醇苹果酸酯",
-          "inci": "DIISOSTEARYL MALATE",
-          "function": "保湿，赋予润泽，改善肤感",
-          "chinese": "二异硬脂醇苹果酸酯",
-          "chineseExplanation": "二异硬脂醇苹果酸酯是一种保湿成分，能够为肌肤提供滋润感，改善化妆品的肤感，使妆容更加自然。"
+          "name": "硅石",
+          "inci": "SILICA",
+          "function": "吸附皮脂、控油",
+          "chinese": "硅石",
+          "chineseExplanation": "硅石是一种天然矿物，具有良好的吸附性，能够有效吸附多余的油脂，帮助控油，保持妆容的持久性。"
         },
         {
-          "name": "生育酚（维生素E）",
+          "name": "生育酚",
           "inci": "TOCOPHEROL",
           "function": "抗氧化",
-          "chinese": "生育酚（维生素E）",
-          "chineseExplanation": "生育酚是一种强效的抗氧化剂，能够保护肌肤免受自由基的伤害，延缓衰老过程，保持肌肤的健康状态。"
+          "chinese": "生育酚",
+          "chineseExplanation": "生育酚是一种天然抗氧化剂，能够保护肌肤免受自由基的伤害，延缓衰老过程，同时具有一定的保湿效果。"
         }
       ],
       "sources": [
@@ -243,42 +275,250 @@
           "title": "アットコスメトーキョーベスコス1位〜5位をリーダーズがレポ！",
           "url": "https://www.biteki.com/skin-care/feature/2002973",
           "date": "2025-06-20",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "media",
+          "confidence": 0.8
         },
         {
           "title": "2025年上半期話題のコスメを総括！ 「@cosmeベストコスメ ...",
           "url": "https://www.istyle.co.jp/news/press/2025/06/0611-bc.html",
           "date": "2025-06-11",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "official",
+          "confidence": 0.8
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         }
       ],
       "purchaseLinks": [],
-      "imageUrl": "/images/prod_1754741620983_2.png",
-      "chineseDescription": "这款‘インフィニシェイド シングル アイシャドウ’眼影粉质地柔滑，含有多种保湿和抗氧化成分，能够为眼妆增添光泽感，同时保持肌肤的滋润与舒适。"
+      "imageUrl": "/images/prod_1754748774522_2.png",
+      "chineseDescription": "RMK的这款单色眼影采用多种天然成分，能够有效控油、改善肤感，并赋予眼妆光泽感，适合各种肤质使用。",
+      "normalizedKey": "rmk:rmkインフィニシェイドシングルアイシャドウ",
+      "priceRange": {
+        "min": 2673,
+        "median": 2970,
+        "max": 3267
+      }
     },
     {
-      "id": "prod_1754741620983_3",
+      "id": "prod_1754748774522_3",
+      "name": {
+        "japanese": "ホワイトショット セラムUV",
+        "chinese": "美白防晒精华"
+      },
+      "brand": {
+        "japanese": "ポーラ",
+        "chinese": "POLA"
+      },
+      "category": "skincare",
+      "price": {
+        "jpy": 6600,
+        "cny": 320.96
+      },
+      "ranking": 4,
+      "description": "美白修护合一，日间防护肌肤暗沉。",
+      "ingredients": [
+        {
+          "name": "氨甲环酸",
+          "inci": "Tranexamic Acid",
+          "function": "美白有效成分，抑制黑色素生成，预防色斑、雀斑"
+        },
+        {
+          "name": "甘草酸二钾",
+          "inci": "Dipotassium Glycyrrhizate",
+          "function": "舒缓抗炎成分，防止肌肤粗糙"
+        },
+        {
+          "name": "延命草提取物",
+          "inci": "Enmei-so Extract",
+          "function": "保湿，有助于增强肌肤屏障"
+        },
+        {
+          "name": "苦参根提取物",
+          "inci": "Sophora Root Extract",
+          "function": "抗氧化，保护肌肤免受紫外线伤害"
+        },
+        {
+          "name": "SC液",
+          "inci": "SC Liquid",
+          "function": "保湿，维持肌肤水润柔软"
+        }
+      ],
+      "sources": [
+        {
+          "title": "アットコスメトーキョーベスコス1位〜5位をリーダーズがレポ！",
+          "url": "https://www.biteki.com/skin-care/feature/2002973",
+          "date": "2025-06-20",
+          "type": "ranking",
+          "sourceType": "media",
+          "confidence": 0.8
+        },
+        {
+          "title": "2025年上半期話題のコスメを総括！ 「@cosmeベストコスメ ...",
+          "url": "https://www.istyle.co.jp/news/press/2025/06/0611-bc.html",
+          "date": "2025-06-11",
+          "type": "ranking",
+          "sourceType": "official",
+          "confidence": 0.8
+        },
+        {
+          "title": "成分情報",
+          "url": "",
+          "date": "",
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
+        },
+        {
+          "title": "成分情報",
+          "url": "",
+          "date": "",
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
+        },
+        {
+          "title": "成分情報",
+          "url": "",
+          "date": "",
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
+        }
+      ],
+      "purchaseLinks": [],
+      "imageUrl": "/images/prod_1754748774522_3.png",
+      "chineseDescription": "‘ホワイトショット セラムUV’是一款专为美白和保湿设计的化妆品，含有多种有效成分，能够抑制黑色素生成，舒缓肌肤，增强肌肤屏障，提供抗氧化保护，保持肌肤水润。",
+      "normalizedKey": "ポラ:ホワイトショットセラムuv",
+      "priceRange": {
+        "min": 5940,
+        "median": 6600,
+        "max": 7260
+      }
+    },
+    {
+      "id": "prod_1754748774522_4",
+      "name": {
+        "japanese": "アクアレーベル バランスケア ローション RM",
+        "chinese": "水之印平衡保湿水RM"
+      },
+      "brand": {
+        "japanese": "資生堂",
+        "chinese": "资生堂"
+      },
+      "category": "skincare",
+      "price": {
+        "jpy": 1700,
+        "cny": 82.67
+      },
+      "ranking": 5,
+      "description": "水油平衡，深层补水修护肌肤屏障。",
+      "ingredients": [
+        {
+          "name": "氨甲环酸",
+          "inci": "Tranexamic Acid",
+          "function": "美白有效成分、淡化色斑"
+        },
+        {
+          "name": "甘草酸二钾",
+          "inci": "Dipotassium Glycyrrhizate",
+          "function": "舒缓、抗炎、修护"
+        },
+        {
+          "name": "1,3-丁二醇",
+          "inci": "Butylene Glycol",
+          "function": "保湿"
+        },
+        {
+          "name": "水溶性胶原蛋白",
+          "inci": "Soluble Collagen",
+          "function": "保湿、提升弹性"
+        },
+        {
+          "name": "透明质酸钠",
+          "inci": "Sodium Hyaluronate",
+          "function": "保湿"
+        }
+      ],
+      "sources": [
+        {
+          "title": "アットコスメトーキョーベスコス1位〜5位をリーダーズがレポ！",
+          "url": "https://www.biteki.com/skin-care/feature/2002973",
+          "date": "2025-06-20",
+          "type": "ranking",
+          "sourceType": "media",
+          "confidence": 0.8
+        },
+        {
+          "title": "2025年上半期話題のコスメを総括！ 「@cosmeベストコスメ ...",
+          "url": "https://www.istyle.co.jp/news/press/2025/06/0611-bc.html",
+          "date": "2025-06-11",
+          "type": "ranking",
+          "sourceType": "official",
+          "confidence": 0.8
+        },
+        {
+          "title": "成分情報",
+          "url": "",
+          "date": "",
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
+        },
+        {
+          "title": "成分情報",
+          "url": "",
+          "date": "",
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
+        },
+        {
+          "title": "成分情報",
+          "url": "",
+          "date": "",
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
+        }
+      ],
+      "purchaseLinks": [],
+      "imageUrl": "/images/prod_1754748774522_4.png",
+      "chineseDescription": "这款化妆品含有多种有效成分，能够美白、保湿、舒缓肌肤，适合希望改善肤色和保持肌肤水润的用户。",
+      "normalizedKey": "資生堂:アクアレベルバランスケアロションrm",
+      "priceRange": {
+        "min": 1530,
+        "median": 1700,
+        "max": 1870
+      }
+    },
+    {
+      "id": "prod_1754748774522_5",
       "name": {
         "japanese": "チャンス オー スプランディド オードゥ パルファム",
-        "chinese": "五号之缘绚烂限量香水"
+        "chinese": "邂逅焕采淡香水"
       },
       "brand": {
         "japanese": "シャネル",
@@ -286,46 +526,46 @@
       },
       "category": "fragrance",
       "price": {
-        "jpy": 16720,
-        "cny": 813.09
+        "jpy": 15000,
+        "cny": 729.45
       },
-      "ranking": 4,
-      "description": "十年新品，青春花果香调，活力持久[5]",
+      "ranking": 6,
+      "description": "花果香型，清新持久，展现女性魅力。",
       "ingredients": [
         {
           "name": "乙醇",
           "inci": "Alcohol",
-          "function": "溶剂、防腐",
+          "function": "溶剂",
           "chinese": "乙醇",
-          "chineseExplanation": "乙醇是一种常用的溶剂和防腐剂，能够帮助其他成分更好地溶解和保持产品的稳定性。"
+          "chineseExplanation": "乙醇是一种常用的溶剂，可以帮助其他成分更好地溶解和混合，同时也具有一定的抗菌作用。"
         },
         {
-          "name": "香料",
+          "name": "香精",
           "inci": "Parfum (Fragrance)",
-          "function": "提供香味",
-          "chinese": "香料",
-          "chineseExplanation": "香料用于赋予产品独特的香气，使使用体验更加愉悦。"
+          "function": "赋香",
+          "chinese": "香精",
+          "chineseExplanation": "香精用于赋予产品香气，使使用者在使用时感受到愉悦的气味。"
         },
         {
           "name": "水",
           "inci": "Aqua (Water)",
           "function": "溶剂",
           "chinese": "水",
-          "chineseExplanation": "水是化妆品中最常见的成分，作为溶剂帮助其他成分混合。"
+          "chineseExplanation": "水是化妆品中最常见的成分之一，作为溶剂，它可以帮助其他成分溶解并保持产品的湿润性。"
         },
         {
-          "name": "对叔丁基甲氧基二苯甲酰基甲烷",
+          "name": "t-丁基甲氧基二苯甲酰基甲烷",
           "inci": "Butyl Methoxydibenzoylmethane",
-          "function": "防晒剂",
-          "chinese": "对叔丁基甲氧基二苯甲酰基甲烷",
-          "chineseExplanation": "这种成分是一种有效的防晒剂，能够保护皮肤免受紫外线的伤害。"
+          "function": "防晒剂（紫外线吸收剂）",
+          "chinese": "t-丁基甲氧基二苯甲酰基甲烷",
+          "chineseExplanation": "这种成分是一种有效的防晒剂，可以吸收紫外线，帮助保护皮肤免受阳光伤害。"
         },
         {
-          "name": "玫瑰提取物",
-          "inci": "Rosa Damascena Flower Extract",
-          "function": "舒缓、保湿",
-          "chinese": "玫瑰提取物",
-          "chineseExplanation": "玫瑰提取物具有舒缓和保湿的功效，能够帮助改善肌肤的水分和柔软度。"
+          "name": "白麝香",
+          "inci": "Musk",
+          "function": "固香、赋香",
+          "chinese": "白麝香",
+          "chineseExplanation": "白麝香是一种天然香料，能够增强香气的持久性，同时也具有一定的抗菌特性。"
         }
       ],
       "sources": [
@@ -333,159 +573,105 @@
           "title": "アットコスメトーキョーベスコス1位〜5位をリーダーズがレポ！",
           "url": "https://www.biteki.com/skin-care/feature/2002973",
           "date": "2025-06-20",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "media",
+          "confidence": 0.8
         },
         {
           "title": "2025年上半期話題のコスメを総括！ 「@cosmeベストコスメ ...",
           "url": "https://www.istyle.co.jp/news/press/2025/06/0611-bc.html",
           "date": "2025-06-11",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "official",
+          "confidence": 0.8
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         }
       ],
       "purchaseLinks": [],
-      "imageUrl": "/images/prod_1754741620983_3.png",
-      "chineseDescription": "这款香水融合了多种成分，提供持久的香气，同时具有保湿和防晒的功效，适合日常使用。"
+      "imageUrl": "/images/prod_1754748774522_5.png",
+      "chineseDescription": "这款香水以其独特的香气和防晒功能而闻名，适合在日常生活中使用，给人带来愉悦的感受。",
+      "normalizedKey": "シャネル:チャンスオスプランディドオドゥパルファム",
+      "priceRange": {
+        "min": 13500,
+        "median": 15000,
+        "max": 16500
+      }
     },
     {
-      "id": "prod_1754741620983_4",
+      "id": "prod_1754748774522_6",
       "name": {
-        "japanese": "ホワイトショット セラムUV",
-        "chinese": "美白防护精华乳"
+        "japanese": "エクシア ブライトニング イマキュレート セラムZ",
+        "chinese": "极光美白精华Z"
       },
       "brand": {
-        "japanese": "ポーラ",
-        "chinese": "宝丽"
+        "japanese": "アルビオン",
+        "chinese": "ALBION"
       },
       "category": "skincare",
       "price": {
-        "jpy": 6600,
-        "cny": 320.96
+        "jpy": 16500,
+        "cny": 802.39
       },
-      "ranking": 5,
-      "description": "美白加持，兼具防晒，质地清爽[5]",
-      "ingredients": [
-        {
-          "name": "氨甲环酸",
-          "inci": "Tranexamic Acid",
-          "function": "美白有效成分，抑制黑色素生成，预防色斑和雀斑"
-        },
-        {
-          "name": "甘草酸二钾",
-          "inci": "Dipotassium Glycyrrhizate",
-          "function": "抗炎舒缓，预防肌肤敏感"
-        },
-        {
-          "name": "延命草提取物",
-          "inci": "Zygophyllum Anthemis Extract",
-          "function": "保湿与抗氧化"
-        },
-        {
-          "name": "苦参根提取物",
-          "inci": "Sophora Flavescens Root Extract",
-          "function": "舒缓和改善肤质"
-        },
-        {
-          "name": "SC液",
-          "inci": "SC Liquid (Pola Original Complex)",
-          "function": "保湿修护"
-        }
-      ],
-      "sources": [
-        {
-          "title": "アットコスメトーキョーベスコス1位〜5位をリーダーズがレポ！",
-          "url": "https://www.biteki.com/skin-care/feature/2002973",
-          "date": "2025-06-20",
-          "type": "ranking"
-        },
-        {
-          "title": "2025年上半期話題のコスメを総括！ 「@cosmeベストコスメ ...",
-          "url": "https://www.istyle.co.jp/news/press/2025/06/0611-bc.html",
-          "date": "2025-06-11",
-          "type": "ranking"
-        },
-        {
-          "title": "成分情報",
-          "url": "",
-          "date": "",
-          "type": "ingredients"
-        },
-        {
-          "title": "成分情報",
-          "url": "",
-          "date": "",
-          "type": "ingredients"
-        },
-        {
-          "title": "成分情報",
-          "url": "",
-          "date": "",
-          "type": "ingredients"
-        }
-      ],
-      "purchaseLinks": [],
-      "imageUrl": "/images/prod_1754741620983_4.png",
-      "chineseDescription": "「ホワイトショット セラムUV」是一款专为美白和保湿设计的护肤精华，结合多种有效成分，能够有效抑制黑色素生成，舒缓肌肤，改善肤质，保持肌肤水润光滑。"
-    },
-    {
-      "id": "prod_1754741620983_5",
-      "name": {
-        "japanese": "ブライトニング イマキュレート セラムZ",
-        "chinese": "美白无暇精华Z"
-      },
-      "brand": {
-        "japanese": "エクシア",
-        "chinese": "EXCIA"
-      },
-      "category": "skincare",
-      "price": {
-        "jpy": 27500,
-        "cny": 1337.33
-      },
-      "ranking": 6,
-      "description": "美白集中修护，淡斑提亮，研究型配方[5]",
+      "ranking": 7,
+      "description": "集中美白，改善黯沉，提升肌肤透明感。",
       "ingredients": [
         {
           "name": "曲酸",
-          "inci": "KOJIC ACID",
-          "function": "美白有效成分，抑制黑色素生成，防止色斑与雀斑"
+          "inci": "Kojic Acid",
+          "function": "美白有效成分",
+          "chinese": "曲酸",
+          "chineseExplanation": "曲酸是一种有效的美白成分，能够抑制黑色素的生成，从而预防色斑和雀斑的形成，帮助肌肤保持明亮和均匀的肤色。"
         },
         {
           "name": "桃仁提取物",
-          "inci": "PRUNUS PERSICA (PEACH) SEED EXTRACT",
-          "function": "美白、抗炎、促进血液循环、抗氧化"
+          "inci": "Prunus Persica (Peach) Seed Extract",
+          "function": "整肌、抗氧化",
+          "chinese": "桃仁提取物",
+          "chineseExplanation": "桃仁提取物具有良好的整肌效果，能够帮助改善肌肤质感，同时具备抗氧化特性，保护肌肤免受自由基的伤害。"
         },
         {
           "name": "雪见草提取物",
-          "inci": "SAXIFRAGA SARMENTOSA EXTRACT",
-          "function": "保湿、抗氧化"
+          "inci": "Saxifraga Sarmentosa Extract",
+          "function": "保湿、抗氧化",
+          "chinese": "雪见草提取物",
+          "chineseExplanation": "雪见草提取物能够深层滋润肌肤，保持肌肤的水分，同时具有抗氧化作用，帮助抵御环境压力对肌肤的影响。"
         },
         {
           "name": "明日叶提取物",
-          "inci": "ANGELICA KEISKEI LEAF/STEM EXTRACT",
-          "function": "抗氧化、舒缓"
+          "inci": "Angelica Keiskei Extract",
+          "function": "保湿、舒缓",
+          "chinese": "明日叶提取物",
+          "chineseExplanation": "明日叶提取物以其卓越的保湿和舒缓效果而闻名，能够有效缓解肌肤的不适感，保持肌肤的柔软和光滑。"
         },
         {
-          "name": "姫风露提取物",
-          "inci": "GERANIUM ROBERTIANUM EXTRACT",
-          "function": "保湿、抗炎"
+          "name": "姬风露提取物",
+          "inci": "Geranium Robertianum Extract",
+          "function": "保湿、抗氧化",
+          "chinese": "姬风露提取物",
+          "chineseExplanation": "姬风露提取物不仅具有保湿功效，还能提供抗氧化保护，帮助肌肤抵御外界环境的侵害，保持健康的肤色。"
         }
       ],
       "sources": [
@@ -493,42 +679,58 @@
           "title": "アットコスメトーキョーベスコス1位〜5位をリーダーズがレポ！",
           "url": "https://www.biteki.com/skin-care/feature/2002973",
           "date": "2025-06-20",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "media",
+          "confidence": 0.8
         },
         {
           "title": "2025年上半期話題のコスメを総括！ 「@cosmeベストコスメ ...",
           "url": "https://www.istyle.co.jp/news/press/2025/06/0611-bc.html",
           "date": "2025-06-11",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "official",
+          "confidence": 0.8
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         }
       ],
       "purchaseLinks": [],
-      "imageUrl": "/images/prod_1754741620983_5.png",
-      "chineseDescription": "这款‘ブライトニング イマキュレート セラムZ’是一款专为美白和保湿设计的精华液，结合多种天然提取物，能够有效抑制黑色素生成，改善肤色不均，同时提供抗氧化和舒缓效果，适合各种肌肤类型使用。"
+      "imageUrl": "/images/prod_1754748774522_6.png",
+      "chineseDescription": "这款「エクシア ブライトニング イマキュレート セラムZ」是一款专为美白和保湿设计的精华液，含有多种有效成分，能够抑制黑色素生成，改善肌肤质感，保持肌肤的水分和光泽。",
+      "normalizedKey": "アルビオン:エクシアブライトニングイマキュレトセラムz",
+      "priceRange": {
+        "min": 14850,
+        "median": 16500,
+        "max": 18150
+      }
     },
     {
-      "id": "prod_1754741620983_6",
+      "id": "prod_1754748774522_7",
       "name": {
         "japanese": "ラ コレクシオン プリヴェ クリスチャン ディオール",
-        "chinese": "迪奥高级香氛系列"
+        "chinese": "迪奥私属订制香氛"
       },
       "brand": {
         "japanese": "ディオール",
@@ -536,46 +738,46 @@
       },
       "category": "fragrance",
       "price": {
-        "jpy": 26400,
-        "cny": 1283.83
+        "jpy": 39800,
+        "cny": 1935.47
       },
-      "ranking": 7,
-      "description": "尊享香氛，高级气息，个性定制香调[5]",
+      "ranking": 8,
+      "description": "独特定制香调，彰显高奢个人风格。",
       "ingredients": [
         {
-          "name": "酒精",
+          "name": "香精",
+          "inci": "Parfum (Fragrance)",
+          "function": "赋予产品香气",
+          "chinese": "赋香",
+          "chineseExplanation": "赋香成分用于提供愉悦的香气，增强使用体验。通常是由多种天然和合成香料混合而成，安全性通常较高，但对某些敏感肌肤可能会引起过敏反应。"
+        },
+        {
+          "name": "乙醇",
           "inci": "Alcohol",
-          "function": "溶剂，使香气扩散",
-          "chinese": "酒精",
-          "chineseExplanation": "酒精是一种常用的溶剂，可以帮助香气更好地扩散，同时也有助于其他成分的溶解。"
+          "function": "溶解其他成分并帮助挥发",
+          "chinese": "溶剂、挥发载体",
+          "chineseExplanation": "乙醇作为溶剂，能够有效溶解其他成分，并帮助产品在皮肤上快速干燥。适量使用时通常是安全的，但对干性或敏感肌肤可能会有刺激。"
         },
         {
           "name": "水",
-          "inci": "Aqua/Water",
-          "function": "溶剂，调节浓度",
-          "chinese": "水",
-          "chineseExplanation": "水是化妆品中的基础成分，主要用于溶解其他成分并调节产品的浓度。"
+          "inci": "Aqua (Water)",
+          "function": "溶解和稀释其他成分",
+          "chinese": "溶剂",
+          "chineseExplanation": "水是化妆品中最常见的成分，主要用作溶剂，帮助其他成分均匀分布。水本身是安全的，适合所有肌肤类型。"
         },
         {
-          "name": "香精",
-          "inci": "Parfum/Fragrance",
-          "function": "赋予香气",
-          "chinese": "香精",
-          "chineseExplanation": "香精用于赋予产品独特的香气，提升使用体验。"
+          "name": "柠檬烯",
+          "inci": "Limonene",
+          "function": "提供香气和掩盖不良气味",
+          "chinese": "赋香、掩盖剂",
+          "chineseExplanation": "柠檬烯是一种天然香料，常用于赋香和掩盖其他成分的气味。虽然大多数人使用时没有问题，但对某些敏感肌肤可能会引起过敏反应。"
         },
         {
-          "name": "苯氧乙醇",
-          "inci": "Phenoxyethanol",
-          "function": "防腐剂",
-          "chinese": "苯氧乙醇",
-          "chineseExplanation": "苯氧乙醇是一种常见的防腐剂，能够有效抑制细菌和真菌的生长，延长产品的保质期。"
-        },
-        {
-          "name": "乙基己基甘油",
-          "inci": "Ethylhexylglycerin",
-          "function": "保湿、抗菌",
-          "chinese": "乙基己基甘油",
-          "chineseExplanation": "乙基己基甘油具有良好的保湿效果，同时也具有抗菌特性，有助于保持肌肤的水分和健康。"
+          "name": "芳樟醇",
+          "inci": "Linalool",
+          "function": "提供香气和掩盖不良气味",
+          "chinese": "赋香、掩盖剂",
+          "chineseExplanation": "芳樟醇是一种常见的香料成分，具有花香气味，常用于化妆品中。它也可能引起过敏反应，因此敏感肌肤的人应谨慎使用。"
         }
       ],
       "sources": [
@@ -583,179 +785,95 @@
           "title": "アットコスメトーキョーベスコス1位〜5位をリーダーズがレポ！",
           "url": "https://www.biteki.com/skin-care/feature/2002973",
           "date": "2025-06-20",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "media",
+          "confidence": 0.8
         },
         {
           "title": "2025年上半期話題のコスメを総括！ 「@cosmeベストコスメ ...",
           "url": "https://www.istyle.co.jp/news/press/2025/06/0611-bc.html",
           "date": "2025-06-11",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "official",
+          "confidence": 0.8
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         }
       ],
       "purchaseLinks": [],
-      "imageUrl": "/images/prod_1754741620983_6.png",
-      "chineseDescription": "这款化妆品结合了多种成分，旨在提供优雅的香气和良好的保湿效果，适合各种肤质使用。"
+      "imageUrl": "/images/prod_1754748774522_7.png",
+      "chineseDescription": "这款化妆品结合了多种香料成分，旨在提供愉悦的使用体验，同时具有良好的溶解性和挥发性，适合日常使用。",
+      "normalizedKey": "ディオル:ラコレクシオンプリヴェクリスチャンディオル",
+      "priceRange": {
+        "min": 35820,
+        "median": 39800,
+        "max": 43780
+      }
     },
     {
-      "id": "prod_1754741620983_7",
+      "id": "prod_1754748774522_8",
       "name": {
-        "japanese": "エクストラ フェイスクリーム",
-        "chinese": "极致面霜"
+        "japanese": "エリクシール リフトモイストローション SP",
+        "chinese": "怡丽丝尔弹润保湿化妆水"
       },
       "brand": {
-        "japanese": "DEW",
-        "chinese": "DEW"
+        "japanese": "資生堂",
+        "chinese": "资生堂"
       },
       "category": "skincare",
       "price": {
-        "jpy": 4950,
-        "cny": 240.72
-      },
-      "ranking": 8,
-      "description": "高保湿滋养，抗老修护，柔滑肤感[1]",
-      "ingredients": [
-        {
-          "name": "左旋肉碱",
-          "inci": "Levocarnitine",
-          "function": "保湿、改善肌弹力",
-          "chinese": "左旋肉碱",
-          "chineseExplanation": "左旋肉碱是一种天然成分，能够有效保湿并改善肌肤的弹性，使肌肤更加紧致和光滑。"
-        },
-        {
-          "name": "γ-氨基丁酸",
-          "inci": "Gamma-Aminobutyric Acid",
-          "function": "抗氧化、舒缓",
-          "chinese": "γ-氨基丁酸",
-          "chineseExplanation": "γ-氨基丁酸具有良好的抗氧化特性，可以帮助抵御自由基的伤害，同时具有舒缓肌肤的效果，减轻肌肤的紧绷感。"
-        },
-        {
-          "name": "单氨基甘草酸盐",
-          "inci": "Glycyrrhizic Acid Monammonium Salt",
-          "function": "舒缓、抗炎",
-          "chinese": "单氨基甘草酸盐",
-          "chineseExplanation": "单氨基甘草酸盐是一种有效的舒缓成分，能够减轻肌肤炎症，缓解红肿和刺激，适合敏感肌肤使用。"
-        },
-        {
-          "name": "透明质酸钠",
-          "inci": "Sodium Hyaluronate",
-          "function": "保湿",
-          "chinese": "透明质酸钠",
-          "chineseExplanation": "透明质酸钠是一种强效保湿成分，能够深层滋润肌肤，保持肌肤的水分平衡，使肌肤看起来更加饱满和光滑。"
-        },
-        {
-          "name": "酵母提取物",
-          "inci": "Yeast Extract",
-          "function": "修护、保湿",
-          "chinese": "酵母提取物",
-          "chineseExplanation": "酵母提取物富含营养成分，能够促进肌肤修护，增强肌肤屏障，同时提供额外的保湿效果。"
-        }
-      ],
-      "sources": [
-        {
-          "title": "アットコスメトーキョーベスコス1位〜5位をリーダーズがレポ！",
-          "url": "https://www.biteki.com/skin-care/feature/2002973",
-          "date": "2025-06-20",
-          "type": "ranking"
-        },
-        {
-          "title": "2025年上半期話題のコスメを総括！ 「@cosmeベストコスメ ...",
-          "url": "https://www.istyle.co.jp/news/press/2025/06/0611-bc.html",
-          "date": "2025-06-11",
-          "type": "ranking"
-        },
-        {
-          "title": "成分情報",
-          "url": "",
-          "date": "",
-          "type": "ingredients"
-        },
-        {
-          "title": "成分情報",
-          "url": "",
-          "date": "",
-          "type": "ingredients"
-        },
-        {
-          "title": "成分情報",
-          "url": "",
-          "date": "",
-          "type": "ingredients"
-        }
-      ],
-      "purchaseLinks": [],
-      "imageUrl": "/images/prod_1754741620983_7.png",
-      "chineseDescription": "这款「エクストラ フェイスクリーム」是一款专为保湿和改善肌肤弹性而设计的面霜，含有多种有效成分，能够舒缓肌肤并提供抗氧化保护，适合各种肌肤类型使用。"
-    },
-    {
-      "id": "prod_1754741620983_8",
-      "name": {
-        "japanese": "ザ パーフェクトロング＆カールマスカラ",
-        "chinese": "完美卷翘睫毛膏"
-      },
-      "brand": {
-        "japanese": "ヒロインメイク",
-        "chinese": "heroine make"
-      },
-      "category": "makeup",
-      "price": {
-        "jpy": 1320,
-        "cny": 64.19
+        "jpy": 3300,
+        "cny": 160.48
       },
       "ranking": 9,
-      "description": "浓密卷翘，持久不晕染，易卸配方[2]",
+      "description": "紧致保湿，提升弹力，改善细纹松弛。",
       "ingredients": [
         {
-          "name": "甜杏仁油",
-          "inci": "Prunus Amygdalus Dulcis (Sweet Almond) Oil",
-          "function": "滋养修护",
-          "chinese": "甜杏仁油",
-          "chineseExplanation": "甜杏仁油富含维生素E和脂肪酸，能够深层滋养和修护睫毛，增强其柔韧性和光泽。"
+          "name": "抗坏血酸（维生素C）",
+          "inci": "Tranexamic Acid",
+          "function": "美白有效成分，抑制黑色素形成"
         },
         {
-          "name": "山茶花籽油",
-          "inci": "Camellia Japonica Seed Oil",
-          "function": "滋养修护",
-          "chinese": "山茶花籽油",
-          "chineseExplanation": "山茶花籽油含有丰富的抗氧化成分，能够有效滋养和修护睫毛，防止干燥和断裂。"
+          "name": "欧蓍草提取物",
+          "inci": "Hypericum Perforatum Extract",
+          "function": "舒缓、抗炎，帮助提升肌肤免疫力"
         },
         {
-          "name": "阿甘油",
-          "inci": "Argania Spinosa Kernel Oil",
-          "function": "滋养修护",
-          "chinese": "阿甘油",
-          "chineseExplanation": "阿甘油富含必需脂肪酸和维生素，能够深层滋养睫毛，增强其强度和弹性。"
+          "name": "香蜂草提取物",
+          "inci": "Melilotus Officinalis Extract",
+          "function": "舒缓、抗氧化，辅助抗老"
         },
         {
-          "name": "玫瑰果油",
-          "inci": "Rosa Canina Fruit Oil",
-          "function": "抗氧化，滋养",
-          "chinese": "玫瑰果油",
-          "chineseExplanation": "玫瑰果油具有强效的抗氧化特性，能够保护睫毛免受环境伤害，同时提供滋养和修护。"
+          "name": "水溶性胶原蛋白",
+          "inci": "Soluble Collagen",
+          "function": "保湿，增强肌肤弹性"
         },
         {
-          "name": "蜂王浆提取物",
-          "inci": "Royal Jelly Extract",
-          "function": "滋养修护",
-          "chinese": "蜂王浆提取物",
-          "chineseExplanation": "蜂王浆提取物富含多种营养成分，能够深层滋养和修护睫毛，促进其健康生长。"
+          "name": "葡萄糖醇",
+          "inci": "Glycerin",
+          "function": "保湿，增强角质层含水量"
         }
       ],
       "sources": [
@@ -763,89 +881,95 @@
           "title": "アットコスメトーキョーベスコス1位〜5位をリーダーズがレポ！",
           "url": "https://www.biteki.com/skin-care/feature/2002973",
           "date": "2025-06-20",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "media",
+          "confidence": 0.8
         },
         {
           "title": "2025年上半期話題のコスメを総括！ 「@cosmeベストコスメ ...",
           "url": "https://www.istyle.co.jp/news/press/2025/06/0611-bc.html",
           "date": "2025-06-11",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "official",
+          "confidence": 0.8
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         }
       ],
       "purchaseLinks": [],
-      "imageUrl": "/images/prod_1754741620983_8.png",
-      "chineseDescription": "这款‘完美纤长卷翘睫毛膏’富含多种天然油脂和营养成分，能够有效滋养和修护睫毛，增强其强度和光泽，同时提供持久的卷翘效果。"
+      "imageUrl": "/images/prod_1754748774522_8.png",
+      "chineseDescription": "这款化妆品以多种有效成分为基础，旨在提供深层保湿、美白、舒缓和抗老化的效果，适合各种肌肤类型，尤其是需要改善肤色和增强肌肤弹性的用户。",
+      "normalizedKey": "資生堂:エリクシルリフトモイストロションsp",
+      "priceRange": {
+        "min": 2970,
+        "median": 3300,
+        "max": 3630
+      }
     },
     {
-      "id": "prod_1754741620983_9",
+      "id": "prod_1754748774522_9",
       "name": {
-        "japanese": "リンクルショット メディカル セラム",
-        "chinese": "抗皱修护美容液"
+        "japanese": "イプサ ザ・タイムR アクア",
+        "chinese": "IPSA自律循环液R"
       },
       "brand": {
-        "japanese": "ポーラ",
-        "chinese": "宝丽"
+        "japanese": "イプサ",
+        "chinese": "茵芙莎"
       },
       "category": "skincare",
       "price": {
-        "jpy": 14850,
-        "cny": 722.16
+        "jpy": 4400,
+        "cny": 213.97
       },
       "ranking": 10,
-      "description": "高机能抗皱，多效修护，质地清爽[1]",
+      "description": "高效补水，调理油脂，赋予水润光泽肌。",
       "ingredients": [
         {
-          "name": "三氟化异丙基羟基丙基氨基羧基吡咯烷羧基甲基丙基氨基羧基苯甲酰氨基乙酸钠",
-          "inci": "Isopropyl methylphenylaminopropylaminocarbonylpyrrolidone carboxymethylpropyloxypropyldiaminocarbonylaminobenzoylaminoacetic acid sodium",
-          "function": "抗皱",
-          "chinese": "异丙基甲基苯氨基丙基氨基羧基吡咯烷羧基甲基丙基氨基羧基苯甲酰氨基乙酸钠",
-          "chineseExplanation": "该成分具有显著的抗皱效果，能够改善皮肤的细纹和皱纹，使肌肤看起来更加紧致和平滑。"
+          "name": "抗坏血酸棕榈酸酯钾",
+          "inci": "Potassium Ascorbyl Tocopheryl Phosphate",
+          "function": "美白有效成分"
         },
         {
-          "name": "白桦提取物",
-          "inci": "Betula Alba Extract",
-          "function": "保湿",
-          "chinese": "白桦提取物",
-          "chineseExplanation": "白桦提取物能够有效锁住水分，保持肌肤的水润状态，防止干燥。"
+          "name": "氨甲环酸",
+          "inci": "Tranexamic Acid",
+          "function": "抗炎、预防色素沉着"
         },
         {
-          "name": "尤加利提取物",
-          "inci": "Eucalyptus Globulus Leaf Extract",
-          "function": "舒缓、保湿",
-          "chinese": "尤加利提取物",
-          "chineseExplanation": "尤加利提取物具有舒缓和保湿的效果，能够缓解肌肤的不适感，提供深层滋润。"
+          "name": "甘草酸二钾",
+          "inci": "Dipotassium Glycyrrhizate",
+          "function": "舒缓、消炎"
         },
         {
-          "name": "厚朴提取物",
-          "inci": "Cinnamomum Camphora Bark Extract",
-          "function": "抗氧化",
-          "chinese": "厚朴提取物",
-          "chineseExplanation": "厚朴提取物富含抗氧化成分，可以抵御自由基的损害，保护肌肤免受环境压力。"
+          "name": "乙酰化透明质酸钠",
+          "inci": "Acetylated Sodium Hyaluronate",
+          "function": "保湿"
         },
         {
-          "name": "桃叶提取物",
-          "inci": "Prunus Persica (Peach) Leaf Extract",
-          "function": "保湿、抗炎",
-          "chinese": "桃叶提取物",
-          "chineseExplanation": "桃叶提取物不仅能提供深层保湿，还具有抗炎作用，帮助舒缓肌肤，减少红肿。"
+          "name": "芍药根提取物",
+          "inci": "Paeonia Albiflora Root Extract",
+          "function": "舒缓、保湿"
         }
       ],
       "sources": [
@@ -853,36 +977,51 @@
           "title": "アットコスメトーキョーベスコス1位〜5位をリーダーズがレポ！",
           "url": "https://www.biteki.com/skin-care/feature/2002973",
           "date": "2025-06-20",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "media",
+          "confidence": 0.8
         },
         {
           "title": "2025年上半期話題のコスメを総括！ 「@cosmeベストコスメ ...",
           "url": "https://www.istyle.co.jp/news/press/2025/06/0611-bc.html",
           "date": "2025-06-11",
-          "type": "ranking"
+          "type": "ranking",
+          "sourceType": "official",
+          "confidence": 0.8
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         },
         {
           "title": "成分情報",
           "url": "",
           "date": "",
-          "type": "ingredients"
+          "type": "ingredients",
+          "sourceType": "media",
+          "confidence": 0.7
         }
       ],
       "purchaseLinks": [],
-      "imageUrl": "/images/prod_1754741620983_9.png",
-      "chineseDescription": "链接皱纹的医学精华是一款专注于抗皱和保湿的高效护肤产品，能够改善肌肤的细纹和干燥问题，令肌肤更加光滑和紧致。"
+      "imageUrl": "/images/prod_1754748774522_9.png",
+      "normalizedKey": "イプサ:イプサザタイムrアクア",
+      "priceRange": {
+        "min": 3960,
+        "median": 4400,
+        "max": 4840
+      }
     }
   ]
 }

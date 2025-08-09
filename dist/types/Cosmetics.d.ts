@@ -1,5 +1,6 @@
 export interface CosmeticProduct {
     id: string;
+    normalizedKey?: string;
     name: {
         japanese: string;
         chinese: string;
@@ -21,12 +22,15 @@ export interface CosmeticProduct {
     chineseDescription?: string;
     purchaseLinks?: PurchaseLink[];
     sources?: SourceInfo[];
+    priceRange?: PriceRange;
 }
 export interface SourceInfo {
     title: string;
     url: string;
     date?: string;
     type: 'ranking' | 'ingredients' | 'purchase';
+    sourceType?: 'official' | 'media' | 'user' | 'retail' | 'other';
+    confidence?: number;
 }
 export interface Ingredient {
     name: string;
@@ -77,5 +81,10 @@ export interface PurchaseLink {
     url: string;
     price?: string;
     availability?: string;
+}
+export interface PriceRange {
+    min: number;
+    median: number;
+    max: number;
 }
 //# sourceMappingURL=Cosmetics.d.ts.map
