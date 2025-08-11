@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import OpenAI from 'openai';
+import crypto from 'crypto';
 import { CosmeticProduct } from '../types/Cosmetics';
 
 export class ImageGenerator {
@@ -28,12 +29,9 @@ export class ImageGenerator {
 
   async ensureProductImage(product: CosmeticProduct): Promise<string | undefined> {
     try {
-      const baseKey = (product.normalizedKey || product.id)
-        .toString()
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '_')
-        .replace(/^_+|_+$/g, '');
-      const fileName = `${baseKey || product.id}.png`;
+      const keySrc = String(product.normalizedKey || product.id);
+      const hash = crypto.createHash('sha1').update(keySrc).digest('hex').slice(0, 12);
+      const fileName = `${hash}.png`;
       const filePath = path.join(this.outputDir, fileName);
       const publicUrl = `/images/${fileName}`;
 
